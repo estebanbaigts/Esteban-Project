@@ -1,0 +1,144 @@
+/* ------------------------------------------------------------------------ */
+/* Écran d'accueil / pause                                                  */
+/* ------------------------------------------------------------------------ */
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  /* Voile chaud : la chambre reste visible derrière, floutée. */
+  background: radial-gradient(ellipse at center, rgba(43, 29, 22, 0.35), rgba(27, 19, 15, 0.78));
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+.start-card {
+  width: min(520px, 100%);
+  padding: 40px 40px 32px;
+  border-radius: 28px;
+  background: rgba(251, 241, 225, 0.94);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.start-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9703a;
+}
+
+.start-title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 8vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.start-title span {
+  color: #d9703a;
+}
+
+.start-text {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #5a463a;
+}
+
+.start-button {
+  margin-top: 28px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 16px var(--font-ui);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #d9703a;
+}
+
+.start-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.start-controls {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  list-style: none;
+  font-size: 13px;
+  color: #5a463a;
+}
+
+.start-controls li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.start-controls kbd {
+  font: 700 12px var(--font-ui);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------------ */
+/* HUD en jeu                                                               */
+/* ------------------------------------------------------------------------ */
+
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 5;
+}
+
+.hud.is-visible {
+  opacity: 1;
+}
+
+.hud-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(255, 248, 236, 0.9);
+  box-shadow: 0 0 0 2px rgba(43, 29, 22, 0.35);
+}
+
+.hud-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(43, 29, 22, 0.45);
+  color: rgba(251, 241, 225, 0.85);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .start-card { padding: 28px 22px 24px; }
+  .hud-hint { display: none; }
+}
