@@ -6,7 +6,7 @@ import { materials } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
 import { projectArtTexture } from '@/textures/artworks'
 import { FairyLights, LavaLamp, RecordPlayer } from '../props/Decor'
-import { MushroomFigurine } from '../props/Figurines'
+import { F1Model } from '../props/Passions'
 import { Radio } from '../props/Radio'
 import { Frame } from '../props/Frame'
 import { Cactus } from '../props/Plants'
@@ -97,7 +97,7 @@ function Credenza() {
         {/* Radio rétro : viser + E pour écouter la playlist */}
         <Radio position={[-0.1, 0, 0.02]} rotationY={0.08} />
         <LavaLamp position={[0.22, 0, -0.06]} />
-        <MushroomFigurine position={[0.42, 0, 0.08]} rotationY={-0.4} />
+        <F1Model position={[0.46, 0, 0.06]} rotationY={-0.5} scale={1.1} />
         <Cactus position={[0.72, 0, 0]} rotationY={0.4} />
       </group>
     </Prop>

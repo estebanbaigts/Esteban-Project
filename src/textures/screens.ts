@@ -116,48 +116,6 @@ export function viewportTexture() {
   })
 }
 
-/** Écran droit : lecteur de musique lo-fi. */
-export function musicPlayerTexture() {
-  return paintTexture('screen-music', 576, 1024, (ctx, w, h) => {
-    ctx.fillStyle = verticalGradient(ctx, 0, h, [[0, '#3a2b4f'], [1, '#1d1626']])
-    ctx.fillRect(0, 0, w, h)
-    // Pochette.
-    const s = w * 0.7
-    const x = (w - s) / 2
-    ctx.fillStyle = verticalGradient(ctx, 120, 120 + s, [[0, palette.pink], [1, palette.orange]])
-    roundRect(ctx, x, 120, s, s, 22)
-    ctx.fill()
-    ctx.fillStyle = '#fff1c9'
-    ctx.beginPath()
-    ctx.arc(w / 2, 120 + s * 0.55, s * 0.22, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.fillStyle = 'rgba(58, 43, 79, 0.75)'
-    ctx.fillRect(x, 120 + s * 0.7, s, s * 0.3)
-
-    ctx.fillStyle = '#f6eefc'
-    ctx.font = displayFont(44, 700)
-    ctx.fillText('late night beats', x, 120 + s + 70)
-    ctx.font = uiFont(24)
-    ctx.fillStyle = '#b9a9cf'
-    ctx.fillText('lo-fi · chill · focus', x, 120 + s + 108)
-
-    // Barre de progression + égaliseur.
-    ctx.fillStyle = '#4b3c62'
-    roundRect(ctx, x, 120 + s + 150, s, 8, 4)
-    ctx.fill()
-    ctx.fillStyle = palette.orange
-    roundRect(ctx, x, 120 + s + 150, s * 0.42, 8, 4)
-    ctx.fill()
-    const rng = createRng(4)
-    for (let i = 0; i < 18; i++) {
-      const bh = rng.range(20, 90)
-      ctx.fillStyle = i % 2 ? palette.pink : palette.orange
-      roundRect(ctx, x + i * (s / 18), h - 60 - bh, s / 18 - 6, bh, 4)
-      ctx.fill()
-    }
-  })
-}
-
 /* ------------------------------------------------------------------------ */
 /* Espace software                                                          */
 /* ------------------------------------------------------------------------ */
@@ -325,5 +283,69 @@ export function luxmeterScreenTexture() {
     }
     ctx.stroke()
     ctx.textAlign = 'left'
+  })
+}
+
+/** Écran droit du bureau : un jeu de course en pause (jeux vidéo + F1). */
+export function racingGameTexture() {
+  return paintTexture('screen-racing', 576, 1024, (ctx, w, h) => {
+    // Ciel + montagnes.
+    ctx.fillStyle = verticalGradient(ctx, 0, h * 0.45, [[0, '#4a6fb0'], [1, '#f6b38a']])
+    ctx.fillRect(0, 0, w, h)
+    ctx.fillStyle = '#5a6a9a'
+    ctx.beginPath()
+    ctx.moveTo(0, h * 0.45)
+    ctx.lineTo(w * 0.3, h * 0.33)
+    ctx.lineTo(w * 0.55, h * 0.42)
+    ctx.lineTo(w * 0.8, h * 0.3)
+    ctx.lineTo(w, h * 0.45)
+    ctx.fill()
+    // Herbe + route qui file vers l'horizon.
+    ctx.fillStyle = '#4f8a55'
+    ctx.fillRect(0, h * 0.45, w, h)
+    ctx.fillStyle = '#3c3c46'
+    ctx.beginPath()
+    ctx.moveTo(w * 0.47, h * 0.45)
+    ctx.lineTo(w * 0.53, h * 0.45)
+    ctx.lineTo(w * 1.2, h)
+    ctx.lineTo(-w * 0.2, h)
+    ctx.fill()
+    ctx.fillStyle = '#f4f4f4'
+    for (let i = 0; i < 6; i++) {
+      const t = Math.pow(i / 6, 1.6)
+      ctx.fillRect(w / 2 - 3 - t * 6, h * (0.47 + t * 0.5), 6 + t * 12, 18 + t * 40)
+    }
+    // Voiture du joueur vue de dos.
+    const cx = w / 2
+    const cy = h * 0.82
+    ctx.fillStyle = '#111'
+    ctx.fillRect(cx - 120, cy - 20, 50, 70)
+    ctx.fillRect(cx + 70, cy - 20, 50, 70)
+    ctx.fillStyle = palette.red
+    ctx.beginPath()
+    ctx.moveTo(cx - 40, cy - 70)
+    ctx.lineTo(cx + 40, cy - 70)
+    ctx.lineTo(cx + 75, cy + 40)
+    ctx.lineTo(cx - 75, cy + 40)
+    ctx.fill()
+    ctx.fillStyle = '#111'
+    ctx.fillRect(cx - 95, cy - 110, 190, 18)
+    // Interface du jeu.
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'
+    roundRect(ctx, 24, 24, 200, 110, 14)
+    ctx.fill()
+    ctx.fillStyle = '#fff'
+    ctx.font = uiFont(26, 700)
+    ctx.fillText('LAP 3/5', 44, 66)
+    ctx.fillStyle = palette.mustard
+    ctx.fillText('P1  1:24.512', 44, 108)
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'
+    roundRect(ctx, w - 190, h - 150, 166, 120, 14)
+    ctx.fill()
+    ctx.fillStyle = '#fff'
+    ctx.font = displayFont(56)
+    ctx.fillText('287', w - 170, h - 70)
+    ctx.font = uiFont(20, 700)
+    ctx.fillText('KM/H', w - 168, h - 44)
   })
 }

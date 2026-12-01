@@ -5,11 +5,11 @@ import { BOUNDS, LAYOUT, type Vec3 } from '@/config/room'
 import { materials, printMaterial } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
 import { photoCollageTexture, POLAROID_SCENES, polaroidTexture } from '@/textures/artworks'
-import { BookStack } from '../props/Books'
 import { AlarmClock, VintageCamera, WallClock } from '../props/Decor'
 import { Frame } from '../props/Frame'
 import { CatBowl, GaiaCat } from '../props/Cat'
 import { BedsideLamp } from '../props/Lamps'
+import { Croissant, HandheldConsole } from '../props/Passions'
 import { SnakePlant } from '../props/Plants'
 
 /**
@@ -163,6 +163,7 @@ export function SleepZone() {
         <Bed />
         {/* Gaïa, assise sur la couette, tournée vers la pièce */}
         <GaiaCat position={[0.32, MATTRESS_TOP + 0.07, 0.42]} rotationY={0.25} scale={1.1} />
+        <HandheldConsole position={[-0.3, MATTRESS_TOP + 0.085, 0.3]} rotationY={0.5} />
         {/* Table de nuit côté fenêtre (local x- = monde z-) */}
         <Nightstand position={[-nightstandOffset, 0, -BED.length / 2 + 0.22]}>
           <BedsideLamp position={[-0.08, 0, -0.04]} />
@@ -172,7 +173,7 @@ export function SleepZone() {
         <Nightstand position={[nightstandOffset, 0, -BED.length / 2 + 0.22]}>
           <BedsideLamp position={[0.08, 0, -0.06]} emitLight={false} />
           <AlarmClock position={[-0.12, 0, 0.06]} rotationY={0.3} />
-          <BookStack position={[-0.08, 0, 0.02]} rotationY={0.2} count={2} seed={44} />
+          <Croissant position={[-0.07, 0, 0.04]} rotationY={0.4} />
         </Nightstand>
       </Prop>
 

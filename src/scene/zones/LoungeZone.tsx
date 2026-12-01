@@ -4,11 +4,12 @@ import * as THREE from 'three'
 import { BOUNDS, LAYOUT, ROOM, WINDOW } from '@/config/room'
 import { materials } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
-import { botanicalPosterTexture, indiePosterTexture } from '@/textures/artworks'
+import { grandPrixPosterTexture, greatWaveTexture } from '@/textures/artworks'
 import { BookRow, BookStack } from '../props/Books'
 import { GameController, Globe, Mug, WallSkateboard } from '../props/Decor'
 import { AstronautFigurine, RubberDuck } from '../props/Figurines'
 import { Poster } from '../props/Frame'
+import { Elephant, ManekiNeko, PizzaBox, RacingHelmet, Snowboard, SushiBoard, Surfboard, TukTuk } from '../props/Passions'
 import { FloorLamp, PaperLantern } from '../props/Lamps'
 import { Cactus, FiddleLeafFig, HangingPlanter, Monstera, SnakePlant, Succulent, TrailingPothos } from '../props/Plants'
 
@@ -93,8 +94,8 @@ function CoffeeTable() {
       <group position={[0, height, 0]}>
         <GameController position={[0.1, 0, 0.08]} rotationY={0.5} />
         <Mug position={[-0.16, 0, 0.12]} color="ceramicGreen" />
-        <BookStack position={[-0.05, 0, -0.16]} rotationY={-0.4} count={3} seed={17} />
-        <Succulent position={[0.2, 0, -0.14]} scale={0.9} />
+        <SushiBoard position={[-0.02, 0, -0.16]} rotationY={-0.3} />
+        <Succulent position={[0.22, 0, -0.1]} scale={0.85} />
       </group>
     </Prop>
   )
@@ -139,7 +140,8 @@ function Bookshelf() {
 
       {/* Étage 2 : livres + globe */}
       <BookRow position={[left + 0.02, levels[1] + 0.015, 0]} width={0.8} maxHeight={0.33} seed={3} />
-      <Globe position={[0.42, levels[1] + 0.015, 0.02]} rotationY={0.4} />
+      <TukTuk position={[0.2, levels[1] + 0.015, 0.04]} rotationY={-0.5} scale={1.3} />
+      <Globe position={[0.5, levels[1] + 0.015, 0.02]} rotationY={0.4} />
 
       {/* Étage 3 : plante + figurines + livres couchés */}
       <TrailingPothos position={[left + 0.14, levels[2] + 0.015, 0.02]} drop={0.5} seed={11} />
@@ -149,7 +151,8 @@ function Bookshelf() {
 
       {/* Étage 4 : rangée longue */}
       <BookRow position={[left + 0.02, levels[3] + 0.015, 0]} width={1.0} maxHeight={0.32} seed={5} />
-      <RubberDuck position={[0.55, levels[3] + 0.015, 0.05]} rotationY={-0.6} scale={1.2} />
+      <Elephant position={[0.4, levels[3] + 0.015, 0.04]} rotationY={-0.4} scale={1.2} />
+      <RubberDuck position={[0.6, levels[3] + 0.015, 0.05]} rotationY={-0.6} scale={1.2} />
 
       {/* Étage 5 : cactus + livres + boîte à souvenirs */}
       <Cactus position={[left + 0.12, levels[4] + 0.015, 0.02]} />
@@ -158,6 +161,7 @@ function Bookshelf() {
 
       {/* Dessus : plante retombante */}
       <TrailingPothos position={[0.4, levels[5] + 0.015, 0.02]} drop={0.45} seed={14} />
+      <RacingHelmet position={[-0.42, levels[5] + 0.015, 0.02]} rotationY={0.5} scale={0.95} />
     </Prop>
   )
 }
@@ -167,7 +171,7 @@ function Bookshelf() {
 /* ------------------------------------------------------------------------ */
 
 export function LoungeZone() {
-  const posters = useMemo(() => ({ indie: indiePosterTexture(), botanical: botanicalPosterTexture() }), [])
+  const posters = useMemo(() => ({ gp: grandPrixPosterTexture(), wave: greatWaveTexture() }), [])
 
   return (
     <>
@@ -207,12 +211,18 @@ export function LoungeZone() {
       {/* Plantes sur le rebord de fenêtre */}
       <TrailingPothos position={[WINDOW.centerX, WINDOW.sillY, BOUNDS.minZ + 0.04]} drop={0.32} seed={27} />
       <Cactus position={[WINDOW.centerX - 0.55, WINDOW.sillY, BOUNDS.minZ + 0.05]} scale={1.2} />
-      <Succulent position={[WINDOW.centerX + 0.45, WINDOW.sillY, BOUNDS.minZ + 0.06]} scale={1.3} />
+      <ManekiNeko position={[WINDOW.centerX + 0.45, WINDOW.sillY, BOUNDS.minZ + 0.07]} rotationY={-0.2} scale={1.4} />
 
       {/* Décorations murales */}
-      <Poster position={[2.75, 1.68, BOUNDS.minZ]} size={[0.4, 0.56]} texture={posters.botanical} tilt={-0.02} />
-      <Poster position={[1.55, 1.62, BOUNDS.maxZ]} rotationY={Math.PI} size={[0.46, 0.65]} texture={posters.indie} tilt={0.025} />
-      <WallSkateboard position={[BOUNDS.maxX, 1.6, 2.45]} rotationY={-Math.PI / 2} />
+      <Poster position={[2.75, 1.68, BOUNDS.minZ]} size={[0.4, 0.56]} texture={posters.wave} tilt={-0.02} />
+      <Poster position={[1.55, 1.62, BOUNDS.maxZ]} rotationY={Math.PI} size={[0.46, 0.65]} texture={posters.gp} tilt={0.025} />
+      <WallSkateboard position={[BOUNDS.maxX, 1.6, 2.4]} rotationY={-Math.PI / 2} />
+
+      {/* Passions : glisse et cuisine */}
+      <Snowboard position={[BOUNDS.maxX, 1.55, 2.78]} rotationY={-Math.PI / 2} />
+      <Surfboard position={[LAYOUT.bookshelf.position[0], 2.48, BOUNDS.maxZ]} rotationY={Math.PI} />
+      {/* Boîte à pizza posée au sol à côté du pouf : soirée jeux vidéo */}
+      <PizzaBox position={[1.0, 0, 0.55]} rotationY={-0.9} />
     </>
   )
 }

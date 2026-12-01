@@ -457,47 +457,6 @@ export const POLAROID_SCENES: PhotoScene[] = ['sea', 'forest', 'city', 'portrait
 /* Posters décoratifs                                                       */
 /* ------------------------------------------------------------------------ */
 
-/** Poster type « jeu indé » : un petit personnage dans un paysage graphique. */
-export function indiePosterTexture() {
-  return paintTexture('poster-indie', 540, 760, (ctx, w, h) => {
-    ctx.fillStyle = palette.mustard
-    ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = palette.burnt
-    ctx.beginPath()
-    ctx.arc(w / 2, h * 0.42, w * 0.34, 0, Math.PI * 2)
-    ctx.fill()
-    // Collines.
-    ctx.fillStyle = palette.green
-    ctx.beginPath()
-    ctx.moveTo(0, h * 0.7)
-    ctx.quadraticCurveTo(w * 0.3, h * 0.5, w * 0.6, h * 0.66)
-    ctx.quadraticCurveTo(w * 0.8, h * 0.58, w, h * 0.64)
-    ctx.lineTo(w, h)
-    ctx.lineTo(0, h)
-    ctx.fill()
-    // Petit héros.
-    ctx.fillStyle = palette.cream
-    ctx.beginPath()
-    ctx.arc(w * 0.42, h * 0.56, 26, 0, Math.PI * 2)
-    ctx.fill()
-    ctx.fillStyle = palette.ink
-    ctx.fillRect(w * 0.42 - 9, h * 0.555, 5, 9)
-    ctx.fillRect(w * 0.42 + 5, h * 0.555, 5, 9)
-    ctx.fillStyle = palette.red
-    ctx.beginPath()
-    ctx.moveTo(w * 0.42 - 26, h * 0.545)
-    ctx.lineTo(w * 0.42, h * 0.5)
-    ctx.lineTo(w * 0.42 + 26, h * 0.545)
-    ctx.fill()
-    ctx.fillStyle = palette.ink
-    ctx.font = displayFont(78)
-    ctx.fillText('Wander', 36, h - 90)
-    ctx.font = uiFont(22, 700)
-    ctx.fillText('A COZY LITTLE ADVENTURE', 40, h - 48)
-    addGrain(ctx, w, h, 16)
-  })
-}
-
 /** Poster typographique « Make things » au-dessus de l'espace software. */
 export function typePosterTexture() {
   return paintTexture('poster-type', 540, 760, (ctx, w, h) => {
@@ -510,33 +469,6 @@ export function typePosterTexture() {
       ctx.fillText(word, 34, 150 + i * 122)
     })
     addGrain(ctx, w, h, 14)
-  })
-}
-
-/** Poster botanique, plus calme, près de la fenêtre. */
-export function botanicalPosterTexture() {
-  return paintTexture('poster-botanical', 540, 760, (ctx, w, h) => {
-    ctx.fillStyle = '#f4ead7'
-    ctx.fillRect(0, 0, w, h)
-    ctx.strokeStyle = palette.leafDark
-    ctx.lineWidth = 6
-    ctx.beginPath()
-    ctx.moveTo(w / 2, h * 0.85)
-    ctx.quadraticCurveTo(w * 0.48, h * 0.5, w / 2, h * 0.12)
-    ctx.stroke()
-    for (let i = 0; i < 7; i++) {
-      const y = h * (0.2 + i * 0.09)
-      const side = i % 2 ? 1 : -1
-      ctx.fillStyle = i % 3 ? palette.leaf : palette.green
-      ctx.beginPath()
-      ctx.ellipse(w / 2 + side * 70, y, 72, 28, side * -0.5, 0, Math.PI * 2)
-      ctx.fill()
-    }
-    ctx.fillStyle = palette.ink
-    ctx.font = displayFont(40, 600)
-    ctx.textAlign = 'center'
-    ctx.fillText('Ficus elastica', w / 2, h - 50)
-    addGrain(ctx, w, h, 12)
   })
 }
 
@@ -558,5 +490,134 @@ export function neonSignTexture() {
     ctx.strokeStyle = '#ffe0c2'
     ctx.lineWidth = 3.5
     ctx.strokeText('hello world', w / 2, h / 2 + 6)
+  })
+}
+
+/* ------------------------------------------------------------------------ */
+/* Affiches « passions »                                                    */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * Hommage à l'estampe de la Grande Vague (Hokusai, domaine public) :
+ * vague stylisée en volutes, petit Fuji au loin, ciel crème.
+ */
+export function greatWaveTexture() {
+  return paintTexture('poster-wave', 540, 760, (ctx, w, h) => {
+    ctx.fillStyle = '#efe3c8'
+    ctx.fillRect(0, 0, w, h)
+    // Petit Fuji.
+    ctx.fillStyle = '#2f4b7c'
+    ctx.beginPath()
+    ctx.moveTo(w * 0.42, h * 0.62)
+    ctx.lineTo(w * 0.56, h * 0.5)
+    ctx.lineTo(w * 0.7, h * 0.62)
+    ctx.fill()
+    ctx.fillStyle = '#fffaf0'
+    ctx.beginPath()
+    ctx.moveTo(w * 0.53, h * 0.525)
+    ctx.lineTo(w * 0.56, h * 0.5)
+    ctx.lineTo(w * 0.59, h * 0.525)
+    ctx.fill()
+    // Grande vague : corps bleu nuit + crête qui s'enroule.
+    ctx.fillStyle = '#23395d'
+    ctx.beginPath()
+    ctx.moveTo(0, h)
+    ctx.lineTo(0, h * 0.55)
+    ctx.bezierCurveTo(w * 0.1, h * 0.25, w * 0.45, h * 0.15, w * 0.55, h * 0.32)
+    ctx.bezierCurveTo(w * 0.45, h * 0.27, w * 0.35, h * 0.35, w * 0.42, h * 0.45)
+    ctx.bezierCurveTo(w * 0.55, h * 0.6, w * 0.75, h * 0.62, w, h * 0.7)
+    ctx.lineTo(w, h)
+    ctx.fill()
+    // Écume en « griffes ».
+    ctx.fillStyle = '#fffaf0'
+    for (let i = 0; i < 14; i++) {
+      const t = i / 13
+      const x = w * (0.08 + t * 0.47)
+      const y = h * (0.42 - Math.sin(t * Math.PI) * 0.2)
+      ctx.beginPath()
+      ctx.arc(x, y, 9 + (i % 3) * 3, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    // Lignes d'eau claires.
+    ctx.strokeStyle = 'rgba(160, 196, 230, 0.8)'
+    ctx.lineWidth = 4
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath()
+      ctx.moveTo(w * 0.05, h * (0.6 + i * 0.06))
+      ctx.quadraticCurveTo(w * 0.5, h * (0.55 + i * 0.06), w * 0.95, h * (0.68 + i * 0.05))
+      ctx.stroke()
+    }
+    // Cartouche rouge vertical (façon sceau).
+    ctx.fillStyle = '#c23b2a'
+    ctx.fillRect(w * 0.82, h * 0.06, 52, 170)
+    ctx.fillStyle = '#fffaf0'
+    ctx.font = displayFont(30)
+    ctx.textAlign = 'center'
+    ;['波', '富', '士'].forEach((c, i) => ctx.fillText(c, w * 0.82 + 26, h * 0.06 + 46 + i * 48))
+    ctx.textAlign = 'left'
+    addGrain(ctx, w, h, 14)
+  })
+}
+
+/** Affiche « Grand Prix » : monoplace stylisée, damier, piste en perspective. */
+export function grandPrixPosterTexture() {
+  return paintTexture('poster-gp', 540, 760, (ctx, w, h) => {
+    ctx.fillStyle = '#1d1f2b'
+    ctx.fillRect(0, 0, w, h)
+    // Piste en perspective + vibreurs.
+    ctx.fillStyle = '#3a3d4a'
+    ctx.beginPath()
+    ctx.moveTo(w * 0.45, h * 0.3)
+    ctx.lineTo(w * 0.55, h * 0.3)
+    ctx.lineTo(w * 1.1, h)
+    ctx.lineTo(-w * 0.1, h)
+    ctx.fill()
+    for (let i = 0; i < 12; i++) {
+      const t0 = i / 12
+      const t1 = (i + 1) / 12
+      ctx.fillStyle = i % 2 ? '#ffffff' : '#d4252a'
+      ctx.beginPath()
+      ctx.moveTo(w * (0.45 - t0 * 0.55), h * (0.3 + t0 * 0.7))
+      ctx.lineTo(w * (0.45 - t1 * 0.55), h * (0.3 + t1 * 0.7))
+      ctx.lineTo(w * (0.45 - t1 * 0.55) + 18 * t1, h * (0.3 + t1 * 0.7))
+      ctx.lineTo(w * (0.45 - t0 * 0.55) + 18 * t0, h * (0.3 + t0 * 0.7))
+      ctx.fill()
+    }
+    // Monoplace vue de face (silhouette).
+    const cx = w / 2
+    const cy = h * 0.66
+    ctx.fillStyle = '#d4252a'
+    ctx.beginPath()
+    ctx.moveTo(cx - 20, cy - 90)
+    ctx.lineTo(cx + 20, cy - 90)
+    ctx.lineTo(cx + 60, cy + 10)
+    ctx.lineTo(cx - 60, cy + 10)
+    ctx.fill()
+    ctx.fillStyle = '#111'
+    ctx.fillRect(cx - 150, cy + 10, 300, 18) // aileron avant
+    ctx.fillRect(cx - 120, cy - 40, 55, 75) // roues
+    ctx.fillRect(cx + 65, cy - 40, 55, 75)
+    ctx.fillRect(cx - 100, cy - 150, 200, 14) // aileron arrière
+    ctx.fillStyle = '#f2c14e'
+    ctx.beginPath()
+    ctx.arc(cx, cy - 70, 14, 0, Math.PI * 2)
+    ctx.fill()
+    // Damier en haut.
+    const sq = 30
+    for (let x = 0; x < w; x += sq) {
+      for (let y = 0; y < sq * 2; y += sq) {
+        ctx.fillStyle = (x / sq + y / sq) % 2 ? '#111' : '#f4f4f4'
+        ctx.fillRect(x, y, sq, sq)
+      }
+    }
+    ctx.fillStyle = '#f4f4f4'
+    ctx.font = displayFont(70)
+    ctx.textAlign = 'center'
+    ctx.fillText('GRAND PRIX', w / 2, h * 0.2)
+    ctx.font = uiFont(20, 700)
+    ctx.fillStyle = '#d4252a'
+    ctx.fillText('LIGHTS OUT AND AWAY WE GO', w / 2, h * 0.2 + 38)
+    ctx.textAlign = 'left'
+    addGrain(ctx, w, h, 16)
   })
 }

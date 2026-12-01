@@ -4,11 +4,12 @@ import * as THREE from 'three'
 import { LAYOUT, type Vec3 } from '@/config/room'
 import { materials, screenMaterial } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
-import { codeEditorTexture, musicPlayerTexture, viewportTexture } from '@/textures/screens'
+import { codeEditorTexture, racingGameTexture, viewportTexture } from '@/textures/screens'
 import { palette } from '@/theme/palette'
 import { BookRow, BookStack } from '../props/Books'
 import { Mug } from '../props/Decor'
-import { AstronautFigurine, MushroomFigurine, RobotFigurine, RubberDuck, YumiFigurine } from '../props/Figurines'
+import { AstronautFigurine, RobotFigurine, RubberDuck, YumiFigurine } from '../props/Figurines'
+import { Daruma } from '../props/Passions'
 import { DeskLamp } from '../props/Lamps'
 import { Succulent, TrailingPothos } from '../props/Plants'
 
@@ -223,7 +224,7 @@ function WallShelf({ position }: { position: Vec3 }) {
       ))}
       <BookRow position={[-width / 2 + 0.04, 0.016, 0.11]} width={0.42} maxHeight={0.25} seed={12} />
       <RobotFigurine position={[0.0, 0.016, 0.12]} rotationY={-0.2} scale={1.2} />
-      <MushroomFigurine position={[0.12, 0.016, 0.12]} scale={1.1} />
+      <Daruma position={[0.12, 0.016, 0.12]} rotationY={-0.2} scale={1.1} />
       <AstronautFigurine position={[0.22, 0.016, 0.13]} rotationY={-0.4} scale={1.1} />
       <TrailingPothos position={[0.45, 0.016, 0.1]} drop={0.55} seed={8} />
     </group>
@@ -283,7 +284,7 @@ export function DeskChair() {
 export function DeskZone() {
   const M = materials()
   const textures = useMemo(
-    () => ({ code: codeEditorTexture(), viewport: viewportTexture(), music: musicPlayerTexture() }),
+    () => ({ code: codeEditorTexture(), viewport: viewportTexture(), game: racingGameTexture() }),
     [],
   )
 
@@ -301,7 +302,7 @@ export function DeskZone() {
         {/* Trois écrans : central paysage, latéraux en portrait orientés vers l'utilisateur */}
         <Monitor position={[0, TOP, -0.16]} size={[0.62, 0.35]} texture={textures.code} />
         <Monitor position={[-0.56, TOP, -0.12]} rotationY={0.42} size={[0.27, 0.48]} texture={textures.viewport} />
-        <Monitor position={[0.56, TOP, -0.12]} rotationY={-0.42} size={[0.27, 0.48]} texture={textures.music} />
+        <Monitor position={[0.56, TOP, -0.12]} rotationY={-0.42} size={[0.27, 0.48]} texture={textures.game} />
 
         <Keyboard position={[-0.04, TOP + 0.004, 0.12]} />
         <Mouse position={[0.33, TOP + 0.02, 0.14]} />

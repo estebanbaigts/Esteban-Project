@@ -7,6 +7,7 @@ import { Prop } from '@/physics/Prop'
 import { neonSignTexture, typePosterTexture } from '@/textures/artworks'
 import { luxmeterScreenTexture, poterneScreenTexture, yumiScreenTexture } from '@/textures/screens'
 import { Poster } from '../props/Frame'
+import { Wakeboard } from '../props/Passions'
 import { Succulent } from '../props/Plants'
 
 /**
@@ -213,6 +214,7 @@ export function SoftwareCorner() {
 
         {/* --- Mur au-dessus : enseigne + poster typographique --- */}
         <NeonSign position={[-0.05, 1.62, -CONSOLE.depth / 2 - 0.05]} />
+        <Wakeboard position={[0.05, 2.42, -CONSOLE.depth / 2 - 0.05]} />
         <Stool position={[0.15, 0, 0.62]} />
       </Prop>
 
