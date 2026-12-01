@@ -138,7 +138,30 @@ Hommages graphiques originaux (pas des reproductions des affiches officielles) :
 **Rubber** et **Le Daim** de Quentin Dupieux, **Las Vegas Parano** près de la
 porte, **Cars** en format paysage au-dessus de la porte.
 
-### 4.7 Repos & détente
+### 4.7 Les passions d'Esteban
+Des objets qui racontent ses goûts, sans logos ni marques :
+- **Japon** : vue sur le mont Fuji, maneki-neko sur le rebord de fenêtre,
+  daruma sur l'étagère du bureau, affiche hommage à la Grande Vague (Hokusai,
+  domaine public) ;
+- **Thaïlande** : tuk-tuk miniature et éléphant en bois dans la bibliothèque ;
+- **Cuisine** : plateau de sushis sur la table basse, boîte à pizza au pied du
+  pouf, croissant sur la table de nuit ;
+- **Glisse** : planche de surf au-dessus de la bibliothèque, wakeboard au-dessus
+  de l'espace software, snowboard et skate près de la porte ;
+- **Sport auto** : maquette de F1 sur le buffet, casque de course sur la
+  bibliothèque, affiche « Grand Prix », affiche Cars ;
+- **Jeux vidéo** : jeu de course sur l'écran droit du bureau, manette, console
+  portable sur le lit.
+
+### 4.8 Vue extérieure
+Paysage japonais en 3D derrière la fenêtre, composé en plans successifs pour
+la profondeur : ciel dégradé et soleil (shader), mont Fuji enneigé (profil
+concave, neige peinte en couleurs de sommets), collines en strates de plus en
+plus bleutées avec la distance, lac rosé, village (torii, pagode à cinq
+étages, maisons, lanternes de pierre) et cerisiers en fleurs au premier plan,
+avec des pétales qui volent.
+
+### 4.9 Repos & détente
 Lit double en bois, couette moutarde, coussins, plaid rayé ; deux tables de
 nuit + lampe ; tapis rond central ; pouf poire ; table basse avec manette ;
 bibliothèque haute ; lampadaire ; plantes (monstera, sansevieria, cactus) ;

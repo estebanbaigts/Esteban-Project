@@ -32,6 +32,7 @@ Puis ouvrir l'URL affichée (par défaut http://localhost:5173).
 | Souris                   | regarder autour        |
 | E                        | interagir (viser l'objet avec le point central) |
 | Maj                      | marcher plus vite      |
+| M                        | couper / remettre le son |
 | Échap                    | pause                  |
 
 La sensibilité de la souris se règle sur l'écran d'accueil / de pause
@@ -44,6 +45,22 @@ playlist Spotify d'Esteban (identifiant dans `src/config/music.ts`). La musique
 continue pendant la visite, la radio s'anime quand elle joue. Sans compte
 Spotify connecté dans le navigateur, Spotify ne diffuse que des extraits de
 30 secondes.
+
+Si le lecteur intégré est bloqué (bloqueur de contenu, page hôte qui
+interdit les contenus tiers), une carte « Écouter sur Spotify » ouvre la
+playlist dans un nouvel onglet.
+
+### Son
+
+Les bruits de pas sont **synthétisés** en temps réel (Web Audio API, aucun
+fichier audio) : « toc » boisé sur le parquet, frottement étouffé sur le tapis,
+légères variations à chaque pas. Touche **M** pour couper le son.
+
+### Vue extérieure
+
+Par la fenêtre : un paysage japonais en 3D (mont Fuji enneigé, collines en
+strates, lac, torii, pagode, maisons, cerisiers en fleurs et pétales) avec une
+vraie parallaxe quand on se déplace — voir `src/scene/environment/Exterior.tsx`.
 
 Les touches sont lues par **code physique** (`KeyboardEvent.code`) : AZERTY et
 QWERTY fonctionnent sans réglage.
@@ -79,10 +96,11 @@ src/
 ├── scene/
 │   ├── Experience.tsx   # Canvas, physique, lumière, post-process
 │   ├── Room.tsx         # Assemblage de la chambre, zone par zone
-│   ├── environment/     # Soleil, faisceau lumineux, vue extérieure, post-process
+│   ├── environment/     # Soleil, faisceau, paysage japonais, post-process, performance
 │   ├── room/            # Architecture : murs percés, fenêtre, porte, radiateur
-│   ├── props/           # Objets réutilisables : plantes, livres, lampes, cadres, Gaïa…
+│   ├── props/           # Objets : plantes, livres, lampes, cadres, Gaïa, radio, passions…
 │   └── zones/           # Bureau, mur des projets, coin nuit, software, détente, affiches
+├── audio/           # Bruitages synthétisés (pas)
 ├── ui/              # Écran d'accueil / pause (GSAP), HUD, lecteur de la radio
 └── hooks/
 ```
