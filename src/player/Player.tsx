@@ -32,6 +32,7 @@ const BOB_AMPLITUDE = 0.022
 const forward = new THREE.Vector3()
 const right = new THREE.Vector3()
 const wish = new THREE.Vector3()
+const desired = new THREE.Vector3()
 const UP = new THREE.Vector3(0, 1, 0)
 
 export function Player({ enabled }: { enabled: boolean }) {
@@ -90,7 +91,7 @@ export function Player({ enabled }: { enabled: boolean }) {
     velocity.current.lerp(wish, 1 - Math.exp(-rate * dt))
 
     // 3. Rapier corrige le déplacement souhaité pour respecter les collisions.
-    const desired = velocity.current.clone().multiplyScalar(dt)
+    desired.copy(velocity.current).multiplyScalar(dt)
     controller.current.computeColliderMovement(collider.current, desired)
     const move = controller.current.computedMovement()
     const p = body.current.translation()

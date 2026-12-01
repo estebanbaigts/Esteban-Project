@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import type { Vec3 } from '@/config/room'
 import { materials } from '@/materials/library'
 import { palette } from '@/theme/palette'
+import { DYNAMIC } from '../StaticBatcher'
 
 /**
  * Petits objets du quotidien qui donnent vie à la chambre : mug, guirlande,
@@ -45,14 +46,11 @@ export function FairyLights({
   to,
   sag = 0.18,
   count = 24,
-  lightOffset = [0, 0, 0],
 }: {
   from: Vec3
   to: Vec3
   sag?: number
   count?: number
-  /** Décalage de la lumière d'ambiance (pour l'éloigner du mur et éviter un point chaud). */
-  lightOffset?: Vec3
 }) {
   const M = materials()
   const bulbs = useRef<THREE.InstancedMesh>(null)
@@ -82,7 +80,6 @@ export function FairyLights({
     if (bulbs.current!.instanceColor) bulbs.current!.instanceColor.needsUpdate = true
   }, [curve, count])
 
-  const mid = curve.getPoint(0.5)
   return (
     <group>
       <mesh geometry={tube} material={M.ink} />
@@ -90,8 +87,6 @@ export function FairyLights({
         <sphereGeometry args={[0.016, 10, 8]} />
         <meshBasicMaterial toneMapped={false} />
       </instancedMesh>
-      {/* Une lumière douce au centre suffit à suggérer l'éclairage de la guirlande */}
-      <pointLight position={[mid.x + lightOffset[0], mid.y - 0.15, mid.z + lightOffset[2]]} color="#ffbe7a" intensity={0.5} distance={2.5} decay={2} />
     </group>
   )
 }
@@ -126,10 +121,10 @@ export function WallClock({ position, rotationY = 0, scale = 1 }: DecorProps) {
           </mesh>
         )
       })}
-      <mesh ref={hour} position={[0, 0, 0.046]} material={M.ink}>
+      <mesh ref={hour} position={[0, 0, 0.046]} material={M.ink} userData={DYNAMIC}>
         <planeGeometry args={[0.012, 0.16]} />
       </mesh>
-      <mesh ref={minute} position={[0, 0, 0.048]} material={M.plasticRed}>
+      <mesh ref={minute} position={[0, 0, 0.048]} material={M.plasticRed} userData={DYNAMIC}>
         <planeGeometry args={[0.008, 0.23]} />
       </mesh>
     </group>
@@ -146,7 +141,7 @@ export function RecordPlayer({ position, rotationY = 0 }: DecorProps) {
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
       <RoundedBox args={[0.42, 0.09, 0.34]} radius={0.015} position={[0, 0.045, 0]} material={M.woodLight} castShadow receiveShadow />
-      <group ref={disc} position={[-0.04, 0.095, 0]}>
+      <group ref={disc} position={[-0.04, 0.095, 0]} userData={DYNAMIC}>
         <mesh material={M.plasticBlack}>
           <cylinderGeometry args={[0.15, 0.15, 0.006, 40]} />
         </mesh>
@@ -242,7 +237,7 @@ export function LavaLamp({ position, rotationY = 0 }: DecorProps) {
       <mesh position={[0, 0.17, 0]} material={glassBody}>
         <cylinderGeometry args={[0.025, 0.042, 0.18, 20]} />
       </mesh>
-      <group ref={blobs}>
+      <group ref={blobs} userData={DYNAMIC}>
         {[0, 1, 2].map((i) => (
           <mesh key={i} position={[i * 0.006 - 0.006, 0.1, 0]} material={wax}>
             <sphereGeometry args={[0.014, 12, 10]} />
@@ -252,7 +247,6 @@ export function LavaLamp({ position, rotationY = 0 }: DecorProps) {
       <mesh position={[0, 0.28, 0]} material={M.metal}>
         <cylinderGeometry args={[0.012, 0.025, 0.04, 20]} />
       </mesh>
-      <pointLight position={[0, 0.18, 0.05]} color="#ff7a6a" intensity={0.35} distance={1} decay={2} />
     </group>
   )
 }
@@ -307,7 +301,7 @@ export function Globe({ position, rotationY = 0, scale = 1 }: DecorProps) {
         <cylinderGeometry args={[0.006, 0.006, 0.07, 8]} />
       </mesh>
       <group position={[0, 0.15, 0]} rotation={[0, 0, 0.41]}>
-        <mesh ref={globe} material={M.ceramicBlue} castShadow>
+        <mesh ref={globe} material={M.ceramicBlue} castShadow userData={DYNAMIC}>
           <icosahedronGeometry args={[0.085, 2]} />
         </mesh>
         <mesh rotation={[0, Math.PI / 2, 0]} material={M.brass}>

@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import type { Vec3 } from '@/config/room'
 import { materials } from '@/materials/library'
+import { DYNAMIC } from '../StaticBatcher'
 
 /**
  * Figurines de collection. Elles sont construites à partir de primitives
@@ -55,7 +56,7 @@ export function YumiFigurine({ position, rotationY = 0, scale = 1 }: FigurinePro
       <mesh position={[0, 0.006, 0]} material={M.plasticOrange} castShadow>
         <cylinderGeometry args={[0.055, 0.06, 0.012, 28]} />
       </mesh>
-      <group ref={body} position={[0, 0.012, 0]}>
+      <group ref={body} position={[0, 0.012, 0]} userData={DYNAMIC}>
         {/* Corps */}
         <mesh position={[0, 0.045, 0]} scale={[1, 0.95, 0.9]} material={M.plasticCream} castShadow>
           <sphereGeometry args={[0.042, 24, 18]} />

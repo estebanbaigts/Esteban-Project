@@ -14,6 +14,12 @@ interface LampProps {
   rotationY?: number
   /** Intensité de la lumière émise (candela). */
   intensity?: number
+  /**
+   * Émet une vraie lumière (PointLight). Chaque lumière coûte à chaque pixel
+   * de la scène : on en garde peu, les autres lampes brillent grâce à leur
+   * matériau émissif et au bloom.
+   */
+  emitLight?: boolean
 }
 
 /** Abat-jour conique ouvert (tronc de cône creux). */
@@ -87,7 +93,7 @@ export function DeskLamp({ position, rotationY = 0, intensity = 2.2 }: LampProps
 }
 
 /** Lampe de chevet : pied en céramique, abat-jour en tissu lumineux. */
-export function BedsideLamp({ position, rotationY = 0, intensity = 1.6 }: LampProps) {
+export function BedsideLamp({ position, rotationY = 0, intensity = 1.6, emitLight = true }: LampProps) {
   const M = materials()
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
@@ -100,7 +106,7 @@ export function BedsideLamp({ position, rotationY = 0, intensity = 1.6 }: LampPr
       <group position={[0, 0.34, 0]}>
         <Shade top={0.09} bottom={0.14} height={0.17} material={M.lampShade} />
       </group>
-      <pointLight position={[0, 0.3, 0]} color={palette.lampGlow} intensity={intensity} distance={3.2} decay={2} />
+      {emitLight && <pointLight position={[0, 0.3, 0]} color={palette.lampGlow} intensity={intensity} distance={3.2} decay={2} />}
     </group>
   )
 }

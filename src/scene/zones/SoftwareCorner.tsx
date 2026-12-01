@@ -158,7 +158,6 @@ function NeonSign({ position }: { position: Vec3 }) {
       <mesh position={[0, 0, 0.012]} material={material}>
         <planeGeometry args={[0.8, 0.2]} />
       </mesh>
-      <pointLight position={[0, -0.1, 0.45]} color="#ff9a5c" intensity={0.35} distance={1.6} decay={2} />
     </group>
   )
 }

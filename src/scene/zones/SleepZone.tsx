@@ -170,7 +170,7 @@ export function SleepZone() {
         </Nightstand>
         {/* Table de nuit côté porte */}
         <Nightstand position={[nightstandOffset, 0, -BED.length / 2 + 0.22]}>
-          <BedsideLamp position={[0.08, 0, -0.06]} intensity={1.2} />
+          <BedsideLamp position={[0.08, 0, -0.06]} emitLight={false} />
           <AlarmClock position={[-0.12, 0, 0.06]} rotationY={0.3} />
           <BookStack position={[-0.08, 0, 0.02]} rotationY={0.2} count={2} seed={44} />
         </Nightstand>

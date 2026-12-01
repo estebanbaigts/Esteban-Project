@@ -3,7 +3,8 @@ import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import type { Vec3 } from '@/config/room'
 import { materials } from '@/materials/library'
-import { paintTexture, displayFont } from '@/textures/canvas'
+import { displayFont, paintTexture } from '@/textures/canvas'
+import { DYNAMIC, StaticBatcher } from '../StaticBatcher'
 
 /**
  * Gaïa — la chatte siamoise de la maison.
@@ -71,49 +72,52 @@ export function GaiaCat({ position, rotationY = 0, scale = 1 }: { position?: Vec
   })
 
   return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale} userData={DYNAMIC}>
       <group ref={body}>
-        {/* Arrière-train assis + torse redressé */}
-        <mesh position={[0, 0.08, -0.04]} scale={[1.1, 0.8, 1.15]} material={C.fur} castShadow receiveShadow>
-          <sphereGeometry args={[0.1, 28, 20]} />
-        </mesh>
-        <mesh position={[0, 0.17, 0.02]} rotation={[0.35, 0, 0]} scale={[0.82, 1.15, 0.78]} material={C.fur} castShadow>
-          <sphereGeometry args={[0.09, 28, 20]} />
-        </mesh>
-        {/* Poitrail crème */}
-        <mesh position={[0, 0.16, 0.075]} scale={[0.75, 1, 0.5]} material={C.cream}>
-          <sphereGeometry args={[0.065, 20, 16]} />
-        </mesh>
-        {/* Cuisses */}
-        {[-1, 1].map((s) => (
-          <mesh key={s} position={[s * 0.075, 0.06, -0.01]} scale={[0.6, 0.75, 1]} material={C.fur} castShadow>
-            <sphereGeometry args={[0.075, 20, 16]} />
+        {/* Les pièces du corps bougent ensemble : on les fusionne entre elles */}
+        <StaticBatcher>
+          {/* Arrière-train assis + torse redressé */}
+          <mesh position={[0, 0.08, -0.04]} scale={[1.1, 0.8, 1.15]} material={C.fur} castShadow receiveShadow>
+            <sphereGeometry args={[0.1, 28, 20]} />
           </mesh>
-        ))}
-        {/* Pattes avant blanches aux extrémités foncées */}
-        {[-1, 1].map((s) => (
-          <group key={`leg${s}`} position={[s * 0.035, 0, 0.08]}>
-            <mesh position={[0, 0.07, 0]} material={C.fur} castShadow>
-              <capsuleGeometry args={[0.018, 0.1, 6, 12]} />
-            </mesh>
-            <mesh position={[0, 0.014, 0.008]} scale={[1, 0.7, 1.3]} material={C.point}>
-              <sphereGeometry args={[0.02, 12, 10]} />
-            </mesh>
-          </group>
-        ))}
-        {/* Pattes arrière posées au sol */}
-        {[-1, 1].map((s) => (
-          <mesh key={`hind${s}`} position={[s * 0.09, 0.014, 0.05]} scale={[0.8, 0.6, 1.6]} material={C.point}>
-            <sphereGeometry args={[0.022, 12, 10]} />
+          <mesh position={[0, 0.17, 0.02]} rotation={[0.35, 0, 0]} scale={[0.82, 1.15, 0.78]} material={C.fur} castShadow>
+            <sphereGeometry args={[0.09, 28, 20]} />
           </mesh>
-        ))}
-        {/* Collier rouge + médaille */}
-        <mesh position={[0, 0.245, 0.03]} rotation={[Math.PI / 2 + 0.35, 0, 0]} material={M.plasticRed}>
-          <torusGeometry args={[0.045, 0.007, 8, 24]} />
-        </mesh>
-        <mesh position={[0, 0.215, 0.078]} rotation={[0.35, 0, 0]} material={M.brass}>
-          <cylinderGeometry args={[0.011, 0.011, 0.003, 14]} />
-        </mesh>
+          {/* Poitrail crème */}
+          <mesh position={[0, 0.16, 0.075]} scale={[0.75, 1, 0.5]} material={C.cream}>
+            <sphereGeometry args={[0.065, 20, 16]} />
+          </mesh>
+          {/* Cuisses */}
+          {[-1, 1].map((s) => (
+            <mesh key={s} position={[s * 0.075, 0.06, -0.01]} scale={[0.6, 0.75, 1]} material={C.fur} castShadow>
+              <sphereGeometry args={[0.075, 20, 16]} />
+            </mesh>
+          ))}
+          {/* Pattes avant blanches aux extrémités foncées */}
+          {[-1, 1].map((s) => (
+            <group key={`leg${s}`} position={[s * 0.035, 0, 0.08]}>
+              <mesh position={[0, 0.07, 0]} material={C.fur} castShadow>
+                <capsuleGeometry args={[0.018, 0.1, 6, 12]} />
+              </mesh>
+              <mesh position={[0, 0.014, 0.008]} scale={[1, 0.7, 1.3]} material={C.point}>
+                <sphereGeometry args={[0.02, 12, 10]} />
+              </mesh>
+            </group>
+          ))}
+          {/* Pattes arrière posées au sol */}
+          {[-1, 1].map((s) => (
+            <mesh key={`hind${s}`} position={[s * 0.09, 0.014, 0.05]} scale={[0.8, 0.6, 1.6]} material={C.point}>
+              <sphereGeometry args={[0.022, 12, 10]} />
+            </mesh>
+          ))}
+          {/* Collier rouge + médaille */}
+          <mesh position={[0, 0.245, 0.03]} rotation={[Math.PI / 2 + 0.35, 0, 0]} material={M.plasticRed}>
+            <torusGeometry args={[0.045, 0.007, 8, 24]} />
+          </mesh>
+          <mesh position={[0, 0.215, 0.078]} rotation={[0.35, 0, 0]} material={M.brass}>
+            <cylinderGeometry args={[0.011, 0.011, 0.003, 14]} />
+          </mesh>
+        </StaticBatcher>
       </group>
 
       {/* Queue (siamoise : foncée) qui s'enroule autour des pattes */}
@@ -123,52 +127,54 @@ export function GaiaCat({ position, rotationY = 0, scale = 1 }: { position?: Vec
 
       {/* Tête */}
       <group ref={head} position={[0, 0.31, 0.04]}>
-        <mesh scale={[1.08, 0.95, 1]} material={C.fur} castShadow>
-          <sphereGeometry args={[0.065, 32, 24]} />
-        </mesh>
-        {/* Masque siamois : ellipsoïde foncé sur l'avant du visage */}
-        <mesh position={[0, -0.012, 0.03]} scale={[0.85, 0.8, 0.75]} material={C.point}>
-          <sphereGeometry args={[0.05, 24, 18]} />
-        </mesh>
-        {/* Museau un peu plus sombre */}
-        <mesh position={[0, -0.025, 0.058]} scale={[1, 0.75, 0.7]} material={C.dark}>
-          <sphereGeometry args={[0.024, 16, 12]} />
-        </mesh>
-        <mesh position={[0, -0.016, 0.075]} rotation={[0.4, 0, 0]} material={C.nose}>
-          <coneGeometry args={[0.006, 0.008, 3]} />
-        </mesh>
-        {/* Yeux bleus en amande, pupilles verticales */}
-        <group ref={eyes}>
+        <StaticBatcher>
+          <mesh scale={[1.08, 0.95, 1]} material={C.fur} castShadow>
+            <sphereGeometry args={[0.065, 32, 24]} />
+          </mesh>
+          {/* Masque siamois : ellipsoïde foncé sur l'avant du visage */}
+          <mesh position={[0, -0.012, 0.03]} scale={[0.85, 0.8, 0.75]} material={C.point}>
+            <sphereGeometry args={[0.05, 24, 18]} />
+          </mesh>
+          {/* Museau un peu plus sombre */}
+          <mesh position={[0, -0.025, 0.058]} scale={[1, 0.75, 0.7]} material={C.dark}>
+            <sphereGeometry args={[0.024, 16, 12]} />
+          </mesh>
+          <mesh position={[0, -0.016, 0.075]} rotation={[0.4, 0, 0]} material={C.nose}>
+            <coneGeometry args={[0.006, 0.008, 3]} />
+          </mesh>
+          {/* Yeux bleus en amande, pupilles verticales */}
+          <group ref={eyes} userData={DYNAMIC}>
+            {[-1, 1].map((s) => (
+              <group key={s} position={[s * 0.024, 0.008, 0.062]} rotation={[0, s * 0.35, s * -0.25]}>
+                <mesh scale={[1.25, 0.8, 0.5]} material={C.eye}>
+                  <sphereGeometry args={[0.012, 16, 12]} />
+                </mesh>
+                <mesh position={[0, 0, 0.005]} scale={[0.3, 0.8, 0.3]} material={C.pupil}>
+                  <sphereGeometry args={[0.01, 10, 8]} />
+                </mesh>
+                <mesh position={[0.004, 0.004, 0.006]} material={M.paintWhite}>
+                  <sphereGeometry args={[0.0022, 6, 6]} />
+                </mesh>
+              </group>
+            ))}
+          </group>
+          {/* Oreilles foncées, grandes et pointues */}
           {[-1, 1].map((s) => (
-            <group key={s} position={[s * 0.024, 0.008, 0.062]} rotation={[0, s * 0.35, s * -0.25]}>
-              <mesh scale={[1.25, 0.8, 0.5]} material={C.eye}>
-                <sphereGeometry args={[0.012, 16, 12]} />
-              </mesh>
-              <mesh position={[0, 0, 0.005]} scale={[0.3, 0.8, 0.3]} material={C.pupil}>
-                <sphereGeometry args={[0.01, 10, 8]} />
-              </mesh>
-              <mesh position={[0.004, 0.004, 0.006]} material={M.paintWhite}>
-                <sphereGeometry args={[0.0022, 6, 6]} />
+            <group key={`ear${s}`} position={[s * 0.04, 0.05, -0.005]} rotation={[-0.1, 0, -s * 0.38]}>
+              <mesh scale={[1, 1, 0.55]} material={C.point} castShadow>
+                <coneGeometry args={[0.026, 0.06, 4]} />
               </mesh>
             </group>
           ))}
-        </group>
-        {/* Oreilles foncées, grandes et pointues */}
-        {[-1, 1].map((s) => (
-          <group key={`ear${s}`} position={[s * 0.04, 0.05, -0.005]} rotation={[-0.1, 0, -s * 0.38]}>
-            <mesh scale={[1, 1, 0.55]} material={C.point} castShadow>
-              <coneGeometry args={[0.026, 0.06, 4]} />
-            </mesh>
-          </group>
-        ))}
-        {/* Moustaches */}
-        {[-1, 1].flatMap((s) =>
-          [-0.006, 0.004].map((dy) => (
-            <mesh key={`w${s}${dy}`} position={[s * 0.045, -0.026 + dy, 0.055]} rotation={[0, 0, Math.PI / 2 + s * dy * 20]} material={M.paintWhite}>
-              <cylinderGeometry args={[0.0007, 0.0007, 0.06, 3]} />
-            </mesh>
-          )),
-        )}
+          {/* Moustaches */}
+          {[-1, 1].flatMap((s) =>
+            [-0.006, 0.004].map((dy) => (
+              <mesh key={`w${s}${dy}`} position={[s * 0.045, -0.026 + dy, 0.055]} rotation={[0, 0, Math.PI / 2 + s * dy * 20]} material={M.paintWhite}>
+                <cylinderGeometry args={[0.0007, 0.0007, 0.06, 3]} />
+              </mesh>
+            )),
+          )}
+        </StaticBatcher>
       </group>
     </group>
   )

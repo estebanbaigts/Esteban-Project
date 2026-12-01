@@ -111,8 +111,8 @@ export function ProjectWall() {
       <ProjectFrames />
       <Credenza />
       {/* Guirlande accrochée en deux festons au-dessus de la galerie */}
-      <FairyLights from={[x, ROOM.height - 0.27, -1.45]} to={[x, ROOM.height - 0.25, 0.35]} sag={0.12} count={16} lightOffset={[0.5, 0, 0]} />
-      <FairyLights from={[x, ROOM.height - 0.25, 0.35]} to={[x, ROOM.height - 0.28, 2.2]} sag={0.13} count={16} lightOffset={[0.5, 0, 0]} />
+      <FairyLights from={[x, ROOM.height - 0.27, -1.45]} to={[x, ROOM.height - 0.25, 0.35]} sag={0.12} count={16} />
+      <FairyLights from={[x, ROOM.height - 0.25, 0.35]} to={[x, ROOM.height - 0.28, 2.2]} sag={0.13} count={16} />
     </>
   )
 }
