@@ -33,7 +33,8 @@ export function InteractionSystem() {
     elapsed.current = 0
 
     const { focused } = gameStore.get()
-    const isPlaying = gameStore.get().isPlaying || FLAGS.autostart
+    // Pas de visée pendant la visite d'un projet (la caméra est animée).
+    const isPlaying = (gameStore.get().isPlaying || FLAGS.autostart) && !gameStore.get().cameraLocked
     let next: FocusTarget | null = null
 
     if (isPlaying && interactables.size > 0) {

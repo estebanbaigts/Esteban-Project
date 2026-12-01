@@ -1,3 +1,4 @@
+import type { ProjectId } from '@/config/projects'
 import { createStore } from './createStore'
 
 /**
@@ -11,6 +12,9 @@ import { createStore } from './createStore'
  * - `radioPlaying`: la radio joue une de ses stations (musique générée) ;
  * - `spotifyPlaying`: le lecteur Spotify (panneau) joue ;
  * - `radioStation` / `radioBpm` : station en cours et son tempo (anime la radio) ;
+ * - `viewingProject`: projet dont la fiche est ouverte (caméra devant son cadre) ;
+ * - `cameraLocked` : la caméra est animée par la visite d'un projet, le joueur
+ *                    ne la pilote plus (aller ET retour) ;
  * - `sensitivity` : multiplicateur de vitesse de la souris (réglable, mémorisé) ;
  * - `soundOn`     : bruitages activés (touche M).
  */
@@ -39,6 +43,8 @@ export const gameStore = createStore({
   hasEntered: false,
   focused: null as FocusTarget | null,
   radioOpen: false,
+  viewingProject: null as ProjectId | null,
+  cameraLocked: false,
   radioPlaying: false,
   radioStation: 0,
   spotifyPlaying: false,

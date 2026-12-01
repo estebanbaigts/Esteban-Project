@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { playFootstep } from '@/audio/sound'
 import { FLAGS } from '@/config/flags'
 import { LAYOUT, PLAYER } from '@/config/room'
+import { gameStore } from '@/state/gameStore'
 import { useKeyboard } from './useKeyboard'
 
 /**
@@ -74,6 +75,11 @@ export function Player({ enabled }: { enabled: boolean }) {
 
   useFrame((_, rawDelta) => {
     if (!body.current || !collider.current || !controller.current) return
+    // Pendant la visite d'un projet, la caméra appartient à ProjectViewer.
+    if (gameStore.get().cameraLocked) {
+      velocity.current.set(0, 0, 0)
+      return
+    }
     const dt = Math.min(rawDelta, 1 / 30) // évite les « sauts » après un onglet en arrière-plan
 
     // 1. Intention de déplacement dans le plan horizontal, relative au regard.

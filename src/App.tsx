@@ -5,6 +5,7 @@ import { useFontsReady } from './hooks/useFontsReady'
 import { Experience } from './scene/Experience'
 import { gameStore } from './state/gameStore'
 import { Hud } from './ui/Hud'
+import { ProjectPanel } from './ui/ProjectPanel'
 import { RadioPanel } from './ui/RadioPanel'
 import { StartScreen } from './ui/StartScreen'
 import './ui/ui.css'
@@ -20,6 +21,7 @@ export function App() {
   const hasEntered = gameStore.use((s) => s.hasEntered)
   const radioOpen = gameStore.use((s) => s.radioOpen)
   const sceneReady = gameStore.use((s) => s.sceneReady)
+  const viewing = gameStore.use((s) => s.viewingProject)
 
   useEffect(() => {
     // Le son ne peut démarrer qu'après un geste de l'utilisateur.
@@ -39,9 +41,10 @@ export function App() {
   return (
     <>
       {fontsReady && <Experience />}
-      <Hud visible={isPlaying || (FLAGS.autostart && !radioOpen)} />
+      <Hud visible={(isPlaying || (FLAGS.autostart && !radioOpen)) && !viewing} />
       <RadioPanel />
-      {!FLAGS.autostart && <StartScreen visible={!isPlaying && !radioOpen} paused={hasEntered} loading={!fontsReady || !sceneReady} />}
+      <ProjectPanel />
+      {!FLAGS.autostart && <StartScreen visible={!isPlaying && !radioOpen && !viewing} paused={hasEntered} loading={!fontsReady || !sceneReady} />}
     </>
   )
 }

@@ -15,6 +15,7 @@ import { PerformanceSetup } from './environment/Performance'
 import { PostFX } from './environment/PostFX'
 import { SunBeam } from './environment/SunBeam'
 import { Exterior } from './environment/Exterior'
+import { ProjectViewer } from './projects/ProjectViewer'
 import { Room } from './Room'
 
 /**
@@ -33,7 +34,7 @@ export function Experience() {
   // la machine suit. Après plusieurs oscillations, on reste en mode léger.
   const [degraded, setDegraded] = useState(FLAGS.quality === 'low')
 
-  const handleLock = () => gameStore.set({ isPlaying: true, hasEntered: true, radioOpen: false })
+  const handleLock = () => gameStore.set({ isPlaying: true, hasEntered: true, radioOpen: false, viewingProject: null })
   const handleUnlock = () => gameStore.set({ isPlaying: false, focused: null })
 
   return (
@@ -68,6 +69,7 @@ export function Experience() {
 
       <InteractionSystem />
       <AudioListenerSync />
+      <ProjectViewer />
       {/* pointerSpeed : sensibilité de la souris, réglable depuis l'écran de pause */}
       <PointerLockControls selector=".lock-trigger" pointerSpeed={sensitivity} onLock={handleLock} onUnlock={handleUnlock} />
       <PostFX quality={degraded ? 'low' : 'high'} />

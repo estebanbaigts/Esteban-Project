@@ -21,7 +21,9 @@ export function createStore<T extends object>(initial: T) {
   }
   const subscribe = (listener: () => void) => {
     listeners.add(listener)
-    return () => listeners.delete(listener)
+    return () => {
+      listeners.delete(listener)
+    }
   }
   const use = <S,>(selector: (s: T) => S) => useSyncExternalStore(subscribe, () => selector(state))
 

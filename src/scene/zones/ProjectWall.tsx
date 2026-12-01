@@ -8,15 +8,14 @@ import { projectArtTexture } from '@/textures/artworks'
 import { FairyLights, LavaLamp, RecordPlayer } from '../props/Decor'
 import { F1Model } from '../props/Passions'
 import { Radio } from '../props/Radio'
-import { Frame } from '../props/Frame'
 import { Cactus } from '../props/Plants'
+import { ProjectFrame } from '../projects/ProjectFrame'
 
 /**
  * Mur des projets (mur ouest) : composition « gallery wall » de cinq cadres
  * de tailles différentes, un buffet bas et une guirlande lumineuse.
  *
- * Chaque cadre est identifié par l'id de son projet (`userData.projectId`) :
- * la future mission « interactions » s'appuiera dessus pour le raycast.
+ * Chaque cadre est un ProjectFrame interactif (viser + E ouvre la fiche).
  */
 
 /** Baguette de cadre par projet : on varie bois et couleurs pour éviter l'effet catalogue. */
@@ -39,17 +38,14 @@ function ProjectFrames() {
     // Le groupe est tourné de +90° : son x local suit le mur (vers z-), son z local entre dans la pièce.
     <group position={[LAYOUT.projectWall.x, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
       {frames.map(({ project, texture }) => (
-        <group key={project.id} userData={{ projectId: project.id }}>
-          <Frame
-            // wallPosition[0] est un z monde ; dans ce repère tourné, x local = -z monde.
-            position={[-project.wallPosition[0], project.wallPosition[1], 0]}
-            size={project.size}
-            texture={texture}
-            border={project.id === 'summit' ? 0.045 : 0.03}
-            mat={project.id === 'summit' || project.id === 'orbital' ? 0.05 : 0.03}
-            frameMaterial={M[FRAME_MATERIAL[project.id]]}
-          />
-        </group>
+        <ProjectFrame
+          key={project.id}
+          project={project}
+          texture={texture}
+          frameMaterial={M[FRAME_MATERIAL[project.id]]}
+          // wallPosition[0] est un z monde ; dans ce repère tourné, x local = -z monde.
+          position={[-project.wallPosition[0], project.wallPosition[1], 0]}
+        />
       ))}
     </group>
   )

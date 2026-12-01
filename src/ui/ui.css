@@ -419,3 +419,232 @@
   align-items: center;
   gap: 8px;
 }
+
+/* ------------------------------------------------------------------------ */
+/* Fiche projet                                                             */
+/* ------------------------------------------------------------------------ */
+
+.project-panel {
+  --accent: #d9703a;
+  position: fixed;
+  top: 50%;
+  right: max(28px, env(safe-area-inset-right, 0px));
+  width: min(420px, 40vw);
+  max-height: calc(100% - 48px);
+  display: flex;
+  z-index: 15;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(24px, -50%);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s;
+}
+
+.project-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+  transition-delay: 0.35s; /* laisse la caméra s'approcher d'abord */
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  border-radius: 26px;
+  background: rgba(251, 241, 225, 0.97);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  border-top: 6px solid var(--accent);
+  overflow: hidden;
+}
+
+.project-content {
+  padding: 28px 30px 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.project-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-draft {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e6d3b3;
+  color: #5a463a;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.project-title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.project-tagline {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #5a463a;
+}
+
+.project-description {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3d2e25;
+  max-width: 60ch;
+}
+
+.project-section {
+  margin-top: 22px;
+}
+
+.project-section h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a7466;
+}
+
+.project-tech {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.project-tech li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, #fbf1e1);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-muted {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #8a7466;
+}
+
+.project-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-link {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.project-link.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffaf2;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.project-footer {
+  display: flex;
+  gap: 10px;
+  padding: 18px 30px 0;
+}
+
+.project-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.project-nav-button {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #e6d3b3;
+  color: var(--ink);
+  font: 700 18px var(--font-ui);
+  cursor: pointer;
+}
+
+.project-back {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+}
+
+.project-nav-button:hover,
+.project-nav-button:focus-visible,
+.project-back:hover,
+.project-back:focus-visible {
+  background: var(--accent);
+  color: #fffaf2;
+}
+
+.project-hint {
+  padding: 12px 30px 20px;
+  font-size: 12px;
+  color: #8a7466;
+}
+
+/* Écran étroit : la fiche devient un panneau en bas, l'œuvre reste en haut. */
+@media (max-aspect-ratio: 1/1) {
+  .project-panel {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    left: max(16px, env(safe-area-inset-left, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    width: auto;
+    max-height: 52%;
+    transform: translateY(24px);
+  }
+
+  .project-panel.is-open {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-panel,
+  .project-panel.is-open {
+    transition: opacity 0.2s ease;
+  }
+}

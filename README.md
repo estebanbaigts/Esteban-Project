@@ -3,10 +3,9 @@
 Un portfolio à explorer comme un petit jeu vidéo indépendant : une chambre
 chaleureuse, entièrement en 3D, où les projets sont accrochés aux murs.
 
-> **Mission 1 (cet état du dépôt)** : la chambre elle-même — direction
-> artistique, architecture, mobilier, éclairage, déplacement à la première
-> personne et collisions. Les interactions de portfolio (sélection des cadres,
-> fiches projet) arrivent dans la mission suivante.
+> État actuel : la chambre complète (direction artistique, mobilier,
+> éclairage, déplacement, collisions, son, radio) **et** les interactions du
+> mur des projets.
 
 ## Démarrer
 
@@ -37,6 +36,22 @@ Puis ouvrir l'URL affichée (par défaut http://localhost:5173).
 
 La sensibilité de la souris se règle sur l'écran d'accueil / de pause
 (mémorisée dans le navigateur).
+
+### Le mur des projets
+
+Viser un cadre (il s'avance légèrement) puis **E** : la caméra glisse jusqu'à
+lui, le cadre s'agrandit et la fiche du projet s'ouvre (description,
+technologies, liens Démo / GitHub).
+
+| Touche              | Action                         |
+| ------------------- | ------------------------------ |
+| ← → (ou Q/A et D)   | projet précédent / suivant     |
+| Échap               | revenir dans la chambre        |
+
+Tout le contenu se modifie dans **`src/config/projects.ts`** : texte,
+technologies, `demoUrl`, `githubUrl`, couleur d'accent. Les boutons de liens
+n'apparaissent que si l'URL est renseignée ; `draft: true` affiche un badge
+« Contenu provisoire » (à retirer une fois les vrais textes en place).
 
 ### La radio
 
@@ -105,7 +120,7 @@ src/
 ├── theme/           # Palette (source unique des couleurs)
 ├── textures/        # Textures peintes en Canvas 2D (parquet, posters, écrans, ciel…)
 ├── materials/       # Bibliothèque de matériaux partagés
-├── interaction/     # Objets interactifs (viser + E)
+├── interaction/     # Objets interactifs (viser + E, R, F…)
 ├── state/           # Store partagé entre la scène 3D et l'interface
 ├── physics/         # Prop (meuble + colliders boîte), colliders des murs
 ├── player/          # Contrôleur à la première personne + clavier
@@ -115,9 +130,10 @@ src/
 │   ├── environment/     # Soleil, faisceau, paysage japonais, post-process, performance
 │   ├── room/            # Architecture : murs percés, fenêtre, porte, radiateur
 │   ├── props/           # Objets : plantes, livres, lampes, cadres, Gaïa, radio, passions…
+│   ├── projects/        # Cadres interactifs + chorégraphie de caméra (GSAP)
 │   └── zones/           # Bureau, mur des projets, coin nuit, software, détente, affiches
 ├── audio/           # Son : pas, radio générative spatialisée, stations
-├── ui/              # Écran d'accueil / pause (GSAP), HUD, lecteur de la radio
+├── ui/              # Accueil / pause (GSAP), HUD, fiche projet, lecteur Spotify
 └── hooks/
 ```
 
