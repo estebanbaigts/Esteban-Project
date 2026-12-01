@@ -8,6 +8,7 @@ import { photoCollageTexture, POLAROID_SCENES, polaroidTexture } from '@/texture
 import { BookStack } from '../props/Books'
 import { AlarmClock, VintageCamera, WallClock } from '../props/Decor'
 import { Frame } from '../props/Frame'
+import { CatBowl, GaiaCat } from '../props/Cat'
 import { BedsideLamp } from '../props/Lamps'
 import { SnakePlant } from '../props/Plants'
 
@@ -160,6 +161,8 @@ export function SleepZone() {
         ]}
       >
         <Bed />
+        {/* Gaïa, assise sur la couette, tournée vers la pièce */}
+        <GaiaCat position={[0.32, MATTRESS_TOP + 0.07, 0.42]} rotationY={0.25} scale={1.1} />
         {/* Table de nuit côté fenêtre (local x- = monde z-) */}
         <Nightstand position={[-nightstandOffset, 0, -BED.length / 2 + 0.22]}>
           <BedsideLamp position={[-0.08, 0, -0.04]} />
@@ -175,6 +178,7 @@ export function SleepZone() {
 
       <PhotoWall />
       <PolaroidString from={[BOUNDS.maxX - 0.02, 1.68, -2.35]} to={[BOUNDS.maxX - 0.02, 1.66, -1.3]} />
+      <CatBowl position={[BOUNDS.maxX - 0.3, 0, 1.45]} rotationY={-Math.PI / 2} />
       <WallClock position={[BOUNDS.maxX, 1.78, 1.0]} rotationY={-Math.PI / 2} />
       <Prop position={[BOUNDS.maxX - 0.35, 0, BOUNDS.minZ + 0.35]} colliders={[{ size: [0.4, 0.8, 0.4], position: [0, 0.4, 0] }]}>
         <SnakePlant seed={6} scale={1.15} />
