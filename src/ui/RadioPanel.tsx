@@ -7,8 +7,9 @@ import { gameStore } from '@/state/gameStore'
  *
  * On utilise l'« iFrame API » officielle de Spotify : elle crée le lecteur
  * intégré et remonte son état (lecture / pause) → la radio 3D s'anime
- * quand la musique joue. Si le script ne se charge pas (bloqueur, réseau),
- * on retombe sur l'intégration simple en iframe.
+ * quand la musique joue. Si le script ne se charge pas (bloqueur, page
+ * hôte qui interdit les contenus tiers…), une iframe serait bloquée elle
+ * aussi : on affiche plutôt une carte « Écouter sur Spotify ».
  *
  * À savoir : sans compte Spotify connecté dans le navigateur, Spotify ne
  * diffuse que des extraits de 30 secondes.
@@ -95,23 +96,23 @@ export function RadioPanel() {
         <div className="radio-player" ref={host}>
           {mode === 'loading' && <p className="radio-note">Connexion à Spotify…</p>}
           {mode === 'fallback' && (
-            <iframe
-              title="Playlist Spotify d'Esteban"
-              src={PLAYLIST.embedUrl}
-              width="100%"
-              height="352"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            />
+            <a className="radio-fallback" href={PLAYLIST.url} target="_blank" rel="noreferrer">
+              <span className="radio-vinyl" aria-hidden="true" />
+              <span>
+                <strong>Écouter sur Spotify</strong>
+                <small>Le lecteur intégré n’est pas disponible ici : la playlist s’ouvre dans un nouvel onglet.</small>
+              </span>
+            </a>
           )}
         </div>
 
-        <p className="radio-note">
-          Le lecteur ne s’affiche pas ?{' '}
-          <a href={PLAYLIST.url} target="_blank" rel="noreferrer">
-            Ouvrir la playlist dans Spotify
-          </a>
-        </p>
+        {mode === 'api' && (
+          <p className="radio-note">
+            <a href={PLAYLIST.url} target="_blank" rel="noreferrer">
+              Ouvrir la playlist dans Spotify
+            </a>
+          </p>
+        )}
 
         <div className="radio-actions">
           {mode === 'api' && (

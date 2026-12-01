@@ -356,3 +356,54 @@
   text-align: center;
   color: #8a7466;
 }
+
+/* Carte de repli quand le lecteur Spotify intégré est indisponible. */
+.radio-fallback {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #2b1d16;
+  color: var(--cream);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.radio-fallback:hover,
+.radio-fallback:focus-visible {
+  background: #3a281f;
+}
+
+.radio-fallback strong {
+  display: block;
+  font-size: 17px;
+}
+
+.radio-fallback small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(251, 241, 225, 0.7);
+}
+
+/* Petit vinyle qui tourne : rappel visuel de la radio. */
+.radio-vinyl {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f3a35c 0 18%, #1a1210 19% 22%, transparent 23%),
+    repeating-radial-gradient(circle, #1a1210 0 2px, #241914 2px 4px);
+  animation: vinyl-spin 3s linear infinite;
+}
+
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio-vinyl { animation: none; }
+}

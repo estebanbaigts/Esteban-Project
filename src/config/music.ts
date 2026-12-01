@@ -10,7 +10,4 @@ export const PLAYLIST = {
   get url() {
     return `https://open.spotify.com/playlist/${this.id}`
   },
-  get embedUrl() {
-    return `https://open.spotify.com/embed/playlist/${this.id}?utm_source=generator&theme=0`
-  },
 }
