@@ -4,6 +4,7 @@ import { Radiator } from './room/Radiator'
 import { Window } from './room/Window'
 import { DeskZone } from './zones/DeskZone'
 import { LoungeZone } from './zones/LoungeZone'
+import { MoviePosters } from './zones/MoviePosters'
 import { ProjectWall } from './zones/ProjectWall'
 import { SleepZone } from './zones/SleepZone'
 import { SoftwareCorner } from './zones/SoftwareCorner'
@@ -28,6 +29,7 @@ export function Room() {
       <SleepZone />
       <SoftwareCorner />
       <LoungeZone />
+      <MoviePosters />
     </group>
   )
 }

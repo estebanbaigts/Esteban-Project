@@ -125,7 +125,20 @@ lumineuse et pegboard au-dessus.
 Grand cadre **« Ilan Varo — Photographe »** (collage de 5 tirages), fil de
 polaroïds, appareil photo vintage sur la table de nuit.
 
-### 4.5 Repos & détente
+### 4.5 Gaïa 🐈
+La chatte siamoise de la maison, assise sur la couette : robe majoritairement
+blanche, « points » marron foncé (masque, oreilles, pattes, queue), **yeux
+bleus**, collier rouge avec médaille. Elle respire, cligne des yeux, regarde
+autour d'elle et fouette doucement de la queue. Sa gamelle (sur un tapis à son
+nom) est posée au pied du mur est.
+
+### 4.6 Affiches de films
+Hommages graphiques originaux (pas des reproductions des affiches officielles) :
+**The Shining** et **Paranormal Activity** (coin horreur au-dessus du bureau),
+**Rubber** et **Le Daim** de Quentin Dupieux, **Las Vegas Parano** près de la
+porte, **Cars** en format paysage au-dessus de la porte.
+
+### 4.7 Repos & détente
 Lit double en bois, couette moutarde, coussins, plaid rayé ; deux tables de
 nuit + lampe ; tapis rond central ; pouf poire ; table basse avec manette ;
 bibliothèque haute ; lampadaire ; plantes (monstera, sansevieria, cactus) ;
