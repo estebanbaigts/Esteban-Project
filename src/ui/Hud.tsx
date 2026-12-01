@@ -8,6 +8,7 @@ import { gameStore } from '@/state/gameStore'
 export function Hud({ visible }: { visible: boolean }) {
   const focused = gameStore.use((s) => s.focused)
   const playing = gameStore.use((s) => s.radioPlaying)
+  const soundOn = gameStore.use((s) => s.soundOn)
 
   return (
     <div className={`hud ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
@@ -18,7 +19,7 @@ export function Hud({ visible }: { visible: boolean }) {
         </p>
       )}
       {playing && <p className="hud-music">♪ La playlist d’Esteban</p>}
-      <p className="hud-hint">ZQSD · Souris · E pour interagir · Maj pour courir · Échap pour la pause</p>
+      <p className="hud-hint">ZQSD · Souris · E interagir · Maj courir · M son {soundOn ? 'activé' : 'coupé'} · Échap pause</p>
     </div>
   )
 }

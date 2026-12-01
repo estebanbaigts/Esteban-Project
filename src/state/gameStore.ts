@@ -3,12 +3,14 @@ import { createStore } from './createStore'
 /**
  * État global de l'expérience.
  *
+ * - `sceneReady`  : tout est monté, compilé et affiché (on peut entrer sans freeze) ;
  * - `isPlaying`   : la souris est verrouillée, le visiteur explore ;
  * - `hasEntered`  : il est déjà entré une fois (l'accueil devient « pause ») ;
  * - `focused`     : objet interactif actuellement visé (null sinon) ;
  * - `radioOpen`   : le panneau de la radio est affiché ;
  * - `radioPlaying`: la musique joue (remonté par le lecteur Spotify) ;
- * - `sensitivity` : multiplicateur de vitesse de la souris (réglable, mémorisé).
+ * - `sensitivity` : multiplicateur de vitesse de la souris (réglable, mémorisé) ;
+ * - `soundOn`     : bruitages activés (touche M).
  */
 
 export interface FocusTarget {
@@ -30,12 +32,14 @@ function readSensitivity() {
 }
 
 export const gameStore = createStore({
+  sceneReady: false,
   isPlaying: false,
   hasEntered: false,
   focused: null as FocusTarget | null,
   radioOpen: false,
   radioPlaying: false,
   sensitivity: readSensitivity(),
+  soundOn: true,
 })
 
 export function setSensitivity(value: number) {

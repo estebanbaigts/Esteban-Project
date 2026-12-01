@@ -2,8 +2,9 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { CapsuleCollider, RigidBody, useRapier, type RapierCollider, type RapierRigidBody } from '@react-three/rapier'
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { playFootstep } from '@/audio/sound'
 import { FLAGS } from '@/config/flags'
-import { PLAYER } from '@/config/room'
+import { LAYOUT, PLAYER } from '@/config/room'
 import { useKeyboard } from './useKeyboard'
 
 /**
@@ -34,6 +35,9 @@ const right = new THREE.Vector3()
 const wish = new THREE.Vector3()
 const desired = new THREE.Vector3()
 const UP = new THREE.Vector3(0, 1, 0)
+
+/** Rayon du tapis rond : au-dessus, les pas sont étouffés. */
+const RUG_RADIUS = 1.25
 
 export function Player({ enabled }: { enabled: boolean }) {
   const body = useRef<RapierRigidBody>(null)
@@ -100,7 +104,13 @@ export function Player({ enabled }: { enabled: boolean }) {
 
     // 4. Caméra aux yeux + balancement proportionnel à la vitesse réelle.
     const speedRatio = Math.min(Math.hypot(move.x, move.z) / dt / PLAYER.walkSpeed, 1.4)
+    const previousStep = Math.floor(bobPhase.current / Math.PI)
     bobPhase.current += dt * BOB_FREQUENCY * speedRatio
+    // Un pas à chaque demi-période du balancement (pied gauche, pied droit).
+    if (Math.floor(bobPhase.current / Math.PI) !== previousStep && speedRatio > 0.25) {
+      const onRug = Math.hypot(next.x - LAYOUT.rug.position[0], next.z - LAYOUT.rug.position[2]) < RUG_RADIUS
+      playFootstep(onRug ? 'rug' : 'wood', Math.min(speedRatio, 1.3))
+    }
     const bob = Math.sin(bobPhase.current) * BOB_AMPLITUDE * speedRatio
     camera.position.set(next.x, PLAYER.eyeHeight + bob, next.z)
   })

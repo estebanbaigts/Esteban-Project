@@ -14,6 +14,7 @@ const CONTROLS: [string, string][] = [
   ['Souris', 'regarder autour'],
   ['E', 'interagir avec un objet'],
   ['Maj', 'marcher plus vite'],
+  ['M', 'couper / remettre le son'],
   ['Échap', 'mettre en pause'],
 ]
 

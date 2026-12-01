@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { unlockAudio } from './audio/sound'
 import { FLAGS } from './config/flags'
 import { useFontsReady } from './hooks/useFontsReady'
 import { Experience } from './scene/Experience'
@@ -17,13 +19,29 @@ export function App() {
   const isPlaying = gameStore.use((s) => s.isPlaying)
   const hasEntered = gameStore.use((s) => s.hasEntered)
   const radioOpen = gameStore.use((s) => s.radioOpen)
+  const sceneReady = gameStore.use((s) => s.sceneReady)
+
+  useEffect(() => {
+    // Le son ne peut démarrer qu'après un geste de l'utilisateur.
+    const onPointer = () => unlockAudio()
+    // M : couper / remettre les bruitages.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === 'KeyM' && !e.repeat) gameStore.set((s) => ({ soundOn: !s.soundOn }))
+    }
+    window.addEventListener('pointerdown', onPointer)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [])
 
   return (
     <>
       {fontsReady && <Experience />}
       <Hud visible={isPlaying || (FLAGS.autostart && !radioOpen)} />
       <RadioPanel />
-      {!FLAGS.autostart && <StartScreen visible={!isPlaying && !radioOpen} paused={hasEntered} loading={!fontsReady} />}
+      {!FLAGS.autostart && <StartScreen visible={!isPlaying && !radioOpen} paused={hasEntered} loading={!fontsReady || !sceneReady} />}
     </>
   )
 }
