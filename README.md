@@ -30,8 +30,20 @@ Puis ouvrir l'URL affichée (par défaut http://localhost:5173).
 | ------------------------ | ---------------------- |
 | Z Q S D / W A S D / ↑←↓→ | se déplacer            |
 | Souris                   | regarder autour        |
+| E                        | interagir (viser l'objet avec le point central) |
 | Maj                      | marcher plus vite      |
 | Échap                    | pause                  |
+
+La sensibilité de la souris se règle sur l'écran d'accueil / de pause
+(mémorisée dans le navigateur).
+
+### La radio
+
+Sur le buffet du mur des projets : viser la radio et appuyer sur **E** ouvre la
+playlist Spotify d'Esteban (identifiant dans `src/config/music.ts`). La musique
+continue pendant la visite, la radio s'anime quand elle joue. Sans compte
+Spotify connecté dans le navigateur, Spotify ne diffuse que des extraits de
+30 secondes.
 
 Les touches sont lues par **code physique** (`KeyboardEvent.code`) : AZERTY et
 QWERTY fonctionnent sans réglage.
@@ -40,7 +52,7 @@ QWERTY fonctionnent sans réglage.
 
 | Paramètre              | Effet                                                    |
 | ---------------------- | -------------------------------------------------------- |
-| `?debug`               | affiche les colliders Rapier et un compteur FPS          |
+| `?debug`               | colliders Rapier, compteur FPS, stats sur `window.__renderInfo` |
 | `?quality=low`         | désactive l'occlusion ambiante                           |
 | `?spawn=x,z,yaw,pitch` | position (m) et orientation (degrés) de départ           |
 | `?autostart`           | saute l'écran d'accueil, déplacement sans verrou souris  |
@@ -60,6 +72,8 @@ src/
 ├── theme/           # Palette (source unique des couleurs)
 ├── textures/        # Textures peintes en Canvas 2D (parquet, posters, écrans, ciel…)
 ├── materials/       # Bibliothèque de matériaux partagés
+├── interaction/     # Objets interactifs (viser + E)
+├── state/           # Store partagé entre la scène 3D et l'interface
 ├── physics/         # Prop (meuble + colliders boîte), colliders des murs
 ├── player/          # Contrôleur à la première personne + clavier
 ├── scene/
@@ -69,7 +83,7 @@ src/
 │   ├── room/            # Architecture : murs percés, fenêtre, porte, radiateur
 │   ├── props/           # Objets réutilisables : plantes, livres, lampes, cadres, Gaïa…
 │   └── zones/           # Bureau, mur des projets, coin nuit, software, détente, affiches
-├── ui/              # Écran d'accueil / pause (GSAP) et HUD
+├── ui/              # Écran d'accueil / pause (GSAP), HUD, lecteur de la radio
 └── hooks/
 ```
 
@@ -79,9 +93,14 @@ Principes :
   chargement → style homogène, poids minimal, retouches faciles.
 - **Données séparées du rendu** : déplacer un meuble = modifier
   `src/config/room.ts`, ajouter un projet = modifier `src/config/projects.ts`.
-- **Performance** : matériaux partagés, `InstancedMesh` pour les éléments
-  répétés (touches, livres, ampoules, radiateur), colliders boîte simples,
-  une seule lumière à ombres.
+- **Performance** (objectif ≥ 50 FPS) :
+  - `StaticBatcher` fusionne tout le décor statique par matériau
+    (~800 → ~320 draw calls) ; les objets animés sont marqués `DYNAMIC` ;
+  - carte d'ombres calculée une seule fois (soleil et décor fixes) ;
+  - shaders et textures préchargés (pas de micro-freeze en tournant la tête) ;
+  - qualité adaptative : sous 50 FPS, résolution et occlusion ambiante baissent ;
+  - 4 lumières ponctuelles seulement, `InstancedMesh` pour les éléments
+    répétés (feuilles, livres, touches…), colliders boîte simples.
 
 La direction artistique complète (palette, plan coté, matériaux, éclairage)
 est décrite dans [`docs/ART_DIRECTION.md`](docs/ART_DIRECTION.md).
