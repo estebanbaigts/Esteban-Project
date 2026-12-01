@@ -1,12 +1,24 @@
+import { gameStore } from '@/state/gameStore'
+
 /**
  * Interface en jeu, volontairement minimale pour ne pas casser l'immersion :
- * un point de visée au centre et un rappel discret des commandes.
+ * point de visée (qui grossit sur un objet interactif), invite « E » et
+ * rappel discret de la musique en cours.
  */
 export function Hud({ visible }: { visible: boolean }) {
+  const focused = gameStore.use((s) => s.focused)
+  const playing = gameStore.use((s) => s.radioPlaying)
+
   return (
     <div className={`hud ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
-      <div className="hud-crosshair" />
-      <p className="hud-hint">ZQSD · Souris · Maj pour courir · Échap pour la pause</p>
+      <div className={`hud-crosshair ${focused ? 'is-active' : ''}`} />
+      {focused && (
+        <p className="hud-prompt">
+          <kbd>E</kbd> {focused.label}
+        </p>
+      )}
+      {playing && <p className="hud-music">♪ La playlist d’Esteban</p>}
+      <p className="hud-hint">ZQSD · Souris · E pour interagir · Maj pour courir · Échap pour la pause</p>
     </div>
   )
 }

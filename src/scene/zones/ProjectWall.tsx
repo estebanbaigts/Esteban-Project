@@ -5,9 +5,9 @@ import { LAYOUT, ROOM } from '@/config/room'
 import { materials } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
 import { projectArtTexture } from '@/textures/artworks'
-import { BookStack } from '../props/Books'
 import { FairyLights, LavaLamp, RecordPlayer } from '../props/Decor'
-import { MushroomFigurine, RobotFigurine } from '../props/Figurines'
+import { MushroomFigurine } from '../props/Figurines'
+import { Radio } from '../props/Radio'
 import { Frame } from '../props/Frame'
 import { Cactus } from '../props/Plants'
 
@@ -94,8 +94,8 @@ function Credenza() {
       {/* Objets posés sur le buffet */}
       <group position={[0, height + 0.03, 0]}>
         <RecordPlayer position={[-0.55, 0, 0.02]} rotationY={0.1} />
-        <BookStack position={[-0.12, 0, 0.04]} count={4} seed={31} />
-        <RobotFigurine position={[-0.12, 0.15, 0.04]} rotationY={0.3} scale={1.1} />
+        {/* Radio rétro : viser + E pour écouter la playlist */}
+        <Radio position={[-0.1, 0, 0.02]} rotationY={0.08} />
         <LavaLamp position={[0.22, 0, -0.06]} />
         <MushroomFigurine position={[0.42, 0, 0.08]} rotationY={-0.4} />
         <Cactus position={[0.72, 0, 0]} rotationY={0.4} />

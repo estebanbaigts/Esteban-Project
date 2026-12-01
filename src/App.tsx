@@ -1,35 +1,29 @@
-import { useState } from 'react'
 import { FLAGS } from './config/flags'
 import { useFontsReady } from './hooks/useFontsReady'
 import { Experience } from './scene/Experience'
+import { gameStore } from './state/gameStore'
 import { Hud } from './ui/Hud'
+import { RadioPanel } from './ui/RadioPanel'
 import { StartScreen } from './ui/StartScreen'
 import './ui/ui.css'
 
 /**
- * Point d'entrée de l'application.
- *
- * États :
- *  - `isPlaying`  : la souris est verrouillée, le visiteur explore ;
- *  - `hasEntered` : il est déjà entré une fois (l'écran devient « pause ») ;
- *  - `sceneReady` : le contexte WebGL est créé.
+ * Point d'entrée de l'application : la scène 3D et, par-dessus, l'interface
+ * HTML (accueil/pause, HUD, lecteur de la radio). Les deux communiquent via
+ * `gameStore` (src/state/gameStore.ts).
  */
 export function App() {
   const fontsReady = useFontsReady()
-  const [isPlaying, setPlaying] = useState(false)
-  const [hasEntered, setEntered] = useState(false)
-  const [sceneReady, setSceneReady] = useState(false)
-
-  const handleLockChange = (locked: boolean) => {
-    setPlaying(locked)
-    if (locked) setEntered(true)
-  }
+  const isPlaying = gameStore.use((s) => s.isPlaying)
+  const hasEntered = gameStore.use((s) => s.hasEntered)
+  const radioOpen = gameStore.use((s) => s.radioOpen)
 
   return (
     <>
-      {fontsReady && <Experience isPlaying={isPlaying} onLockChange={handleLockChange} onReady={() => setSceneReady(true)} />}
-      <Hud visible={isPlaying} />
-      {!FLAGS.autostart && <StartScreen visible={!isPlaying} paused={hasEntered} loading={!sceneReady} />}
+      {fontsReady && <Experience />}
+      <Hud visible={isPlaying || (FLAGS.autostart && !radioOpen)} />
+      <RadioPanel />
+      {!FLAGS.autostart && <StartScreen visible={!isPlaying && !radioOpen} paused={hasEntered} loading={!fontsReady} />}
     </>
   )
 }

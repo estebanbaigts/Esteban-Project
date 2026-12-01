@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { useLayoutEffect, useRef } from 'react'
+import { gameStore, SENSITIVITY, setSensitivity } from '@/state/gameStore'
 
 interface StartScreenProps {
   visible: boolean
@@ -11,6 +12,7 @@ interface StartScreenProps {
 const CONTROLS: [string, string][] = [
   ['Z Q S D / W A S D', 'se déplacer'],
   ['Souris', 'regarder autour'],
+  ['E', 'interagir avec un objet'],
   ['Maj', 'marcher plus vite'],
   ['Échap', 'mettre en pause'],
 ]
@@ -18,11 +20,13 @@ const CONTROLS: [string, string][] = [
 /**
  * Écran d'accueil / de pause, superposé au canvas.
  *
- * Le bouton porte l'id `enter-room` : PointerLockControls (côté 3D) écoute
- * ses clics pour verrouiller la souris. L'apparition/disparition est animée
+ * Le bouton porte la classe `lock-trigger` : PointerLockControls (côté 3D)
+ * écoute ses clics pour verrouiller la souris. Le curseur règle la
+ * sensibilité de la souris (mémorisée dans le navigateur). L'apparition/disparition est animée
  * avec GSAP (fondu + léger décalage vertical de la carte).
  */
 export function StartScreen({ visible, paused, loading }: StartScreenProps) {
+  const sensitivity = gameStore.use((s) => s.sensitivity)
   const root = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
 
@@ -47,9 +51,23 @@ export function StartScreen({ visible, paused, loading }: StartScreenProps) {
             : 'Entrez, faites comme chez vous. Explorez la chambre et découvrez les projets accrochés aux murs.'}
         </p>
 
-        <button id="enter-room" className="start-button" disabled={loading}>
+        <button id="enter-room" className="start-button lock-trigger" disabled={loading}>
           {loading ? 'Préparation de la chambre…' : paused ? 'Reprendre la visite' : 'Entrer dans la chambre'}
         </button>
+
+        <label className="start-sensitivity" htmlFor="sensitivity">
+          <span>Sensibilité de la souris</span>
+          <input
+            id="sensitivity"
+            type="range"
+            min={SENSITIVITY.min}
+            max={SENSITIVITY.max}
+            step={0.05}
+            value={sensitivity}
+            onChange={(e) => setSensitivity(Number(e.target.value))}
+          />
+          <output>{Math.round((sensitivity / SENSITIVITY.default) * 100)} %</output>
+        </label>
 
         <ul className="start-controls">
           {CONTROLS.map(([keys, label]) => (

@@ -4,8 +4,10 @@ import { Physics } from '@react-three/rapier'
 import { Suspense, useState } from 'react'
 import * as THREE from 'three'
 import { FLAGS } from '@/config/flags'
+import { InteractionSystem } from '@/interaction/InteractionSystem'
 import { RoomColliders } from '@/physics/RoomColliders'
 import { Player } from '@/player/Player'
+import { gameStore } from '@/state/gameStore'
 import { DebugProbe } from './environment/DebugProbe'
 import { Lighting } from './environment/Lighting'
 import { PerformanceSetup } from './environment/Performance'
@@ -14,25 +16,24 @@ import { SunBeam } from './environment/SunBeam'
 import { WindowView } from './environment/WindowView'
 import { Room } from './Room'
 
-interface ExperienceProps {
-  /** Le pointeur est verrouillé : le joueur contrôle la caméra. */
-  isPlaying: boolean
-  onLockChange: (locked: boolean) => void
-  onReady: () => void
-}
-
 /**
  * Racine 3D : canvas, physique, joueur, chambre, lumière et post-process.
  *
- * Le verrouillage du pointeur est déclenché par le bouton « Entrer » de
- * l'interface (sélecteur `#enter-room`) ; Échap le libère (comportement
- * natif du navigateur) et l'interface affiche alors l'écran de pause.
+ * Le verrouillage du pointeur est déclenché par les boutons `.lock-trigger`
+ * de l'interface (« Entrer », « Retour dans la chambre ») ; Échap le libère
+ * (comportement natif du navigateur) et l'interface affiche l'écran de pause.
  */
-export function Experience({ isPlaying, onLockChange, onReady }: ExperienceProps) {
+export function Experience() {
+  const isPlaying = gameStore.use((s) => s.isPlaying)
+  const sensitivity = gameStore.use((s) => s.sensitivity)
+
   // Qualité adaptative : si le framerate passe sous 50 FPS, on réduit la
   // résolution de rendu et on coupe l'occlusion ambiante ; on remonte dès que
   // la machine suit. Après plusieurs oscillations, on reste en mode léger.
   const [degraded, setDegraded] = useState(FLAGS.quality === 'low')
+
+  const handleLock = () => gameStore.set({ isPlaying: true, hasEntered: true, radioOpen: false })
+  const handleUnlock = () => gameStore.set({ isPlaying: false, focused: null })
 
   return (
     <Canvas
@@ -40,7 +41,6 @@ export function Experience({ isPlaying, onLockChange, onReady }: ExperienceProps
       dpr={degraded ? 1 : [1, 1.5]}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
       camera={{ fov: 68, near: 0.05, far: 60 }}
-      onCreated={onReady}
     >
       <color attach="background" args={['#1b130f']} />
       <PerformanceMonitor
@@ -65,7 +65,9 @@ export function Experience({ isPlaying, onLockChange, onReady }: ExperienceProps
         <PerformanceSetup />
       </Suspense>
 
-      <PointerLockControls selector="#enter-room" onLock={() => onLockChange(true)} onUnlock={() => onLockChange(false)} />
+      <InteractionSystem />
+      {/* pointerSpeed : sensibilité de la souris, réglable depuis l'écran de pause */}
+      <PointerLockControls selector=".lock-trigger" pointerSpeed={sensitivity} onLock={handleLock} onUnlock={handleUnlock} />
       <PostFX quality={degraded ? 'low' : 'high'} />
       {FLAGS.debug && <Stats />}
       {FLAGS.debug && <DebugProbe />}
