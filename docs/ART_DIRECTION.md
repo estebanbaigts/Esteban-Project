@@ -188,15 +188,19 @@ programmes shader, moins de mémoire.
 
 ## 6. Identité des projets (cadres)
 
-| Projet   | Format     | Concept graphique                                    | Couleurs            |
-| -------- | ---------- | ---------------------------------------------------- | ------------------- |
-| SUMMIT   | paysage XL | chaînes de montagnes en strates, soleil couchant     | orange, rose, navy  |
-| AUTOMATA | portrait   | automate cellulaire (règle 30) qui se déploie        | rouge, crème, encre |
-| VOID     | carré      | anneau d'accrétion autour d'un trou noir             | noir, violet, cyan  |
-| ORBITAL  | portrait   | planète, orbites elliptiques, satellites             | bleu, orange        |
-| NEXUS    | paysage    | graphe de nœuds connectés                            | vert, bleu, crème   |
+Chaque affiche reprend le sujet du vrai site (liens dans `src/config/projects.ts`).
 
----
+| Projet     | Mur          | Format     | Concept graphique                                         | Couleurs              |
+| ---------- | ------------ | ---------- | --------------------------------------------------------- | --------------------- |
+| SUMMIT     | projets      | paysage XL | chaînes de montagnes au couchant, drapeau au sommet       | orange, rose, navy    |
+| AUTOMATA   | projets      | portrait   | machine en vue éclatée façon plan technique, engrenages   | anthracite, orange    |
+| VOID       | projets      | carré      | sphère de chrome liquide aux reflets irisés               | noir, violet, cyan    |
+| ORBITAL    | projets      | portrait   | casque audio en contre-jour, anneaux lumineux             | bleu nuit, orange     |
+| NEXUS      | projets      | paysage    | univers de planètes reliées par une trajectoire de caméra | bleu nuit, vert, rose |
+| ILAN VARO  | photographie | paysage XL | collage de cinq tirages                                   | tons chauds           |
+
+Les six cadres sont interactifs : viser + E → la caméra s'approche, le cadre
+s'agrandit et la fiche du projet s'ouvre.
 
 ## 7. Éclairage — « golden hour »
 

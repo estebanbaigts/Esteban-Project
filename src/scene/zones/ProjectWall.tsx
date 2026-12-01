@@ -25,12 +25,13 @@ const FRAME_MATERIAL = {
   void: 'plasticBlack',
   orbital: 'woodLight',
   nexus: 'plasticNavy',
+  ilanvaro: 'ink',
 } as const
 
 function ProjectFrames() {
   const M = materials()
   const frames = useMemo(
-    () => PROJECTS.map((p) => ({ project: p, texture: projectArtTexture(p.id, p.size) })),
+    () => PROJECTS.filter((p) => p.wall === 'projects').map((p) => ({ project: p, texture: projectArtTexture(p.id, p.size) })),
     [],
   )
 
@@ -44,7 +45,7 @@ function ProjectFrames() {
           texture={texture}
           frameMaterial={M[FRAME_MATERIAL[project.id]]}
           // wallPosition[0] est un z monde ; dans ce repère tourné, x local = -z monde.
-          position={[-project.wallPosition[0], project.wallPosition[1], 0]}
+          position={[-project.wallPosition![0], project.wallPosition![1], 0]}
         />
       ))}
     </group>

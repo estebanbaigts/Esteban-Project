@@ -7,8 +7,8 @@ import { addGrain, displayFont, paintTexture, uiFont, verticalGradient, type Dra
  * Œuvres accrochées aux murs : visuels des 5 projets, collage photo d'Ilan
  * Varo, posters décoratifs et polaroïds.
  *
- * Chaque projet possède une composition graphique propre (voir
- * docs/ART_DIRECTION.md §6) mais partage la même grammaire : grand titre en
+ * Chaque projet possède une composition graphique propre, tirée du vrai
+ * site (voir docs/ART_DIRECTION.md §6), mais partage la même grammaire : grand titre en
  * Fraunces, numéro de projet, petite légende — comme une série d'affiches.
  */
 
@@ -116,179 +116,245 @@ const drawSummit: Draw = (ctx, w, h) => {
   ctx.lineTo(px, py - h * 0.06)
   ctx.fill()
 
-  projectCaption(ctx, w, h, { title: 'SUMMIT', index: 1, tagline: 'Reach higher', ink: palette.cream, accent: palette.mustard })
+  projectCaption(ctx, w, h, { title: 'SUMMIT', index: 1, tagline: 'The world above', ink: palette.cream, accent: palette.mustard })
   addGrain(ctx, w, h, 12)
 }
 
+/** AUTOMATA : machine futuriste en vue éclatée, façon plan technique. */
 const drawAutomata: Draw = (ctx, w, h) => {
-  ctx.fillStyle = palette.cream
+  ctx.fillStyle = '#1d2027'
   ctx.fillRect(0, 0, w, h)
-
-  // Règle 30 de Wolfram : chaque ligne dérive de la précédente.
-  const cols = 41
-  const cell = w / cols
-  const rows = Math.floor((h * 0.74) / cell)
-  let row: number[] = Array.from({ length: cols }, (_, i) => (i === Math.floor(cols / 2) ? 1 : 0))
-  const rule = 30
-  for (let r = 0; r < rows; r++) {
-    row.forEach((alive, c) => {
-      if (!alive) return
-      // Dégradé du rouge vers l'orange au fil des générations.
-      ctx.fillStyle = r < rows * 0.5 ? palette.red : r < rows * 0.8 ? palette.burnt : palette.orange
-      ctx.fillRect(c * cell + 1, r * cell + 1, cell - 2, cell - 2)
-    })
-    row = row.map((_, i) => {
-      const l = row[(i - 1 + cols) % cols]
-      const m = row[i]
-      const rr = row[(i + 1) % cols]
-      return (rule >> ((l << 2) | (m << 1) | rr)) & 1
-    })
+  // Grille de plan.
+  ctx.strokeStyle = 'rgba(120, 160, 200, 0.12)'
+  ctx.lineWidth = 1
+  for (let x = 0; x < w; x += 24) {
+    ctx.beginPath()
+    ctx.moveTo(x, 0)
+    ctx.lineTo(x, h)
+    ctx.stroke()
+  }
+  for (let y = 0; y < h; y += 24) {
+    ctx.beginPath()
+    ctx.moveTo(0, y)
+    ctx.lineTo(w, y)
+    ctx.stroke()
   }
 
-  projectCaption(ctx, w, h, { title: 'AUTOMATA', index: 2, tagline: 'Rule 30 · cellular life', ink: palette.ink, accent: palette.mustard })
+  /** Roue dentée : couronne + dents + moyeu. */
+  const gear = (cx: number, cy: number, r: number, teeth: number, color: string, angle = 0) => {
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.rotate(angle)
+    ctx.fillStyle = color
+    ctx.beginPath()
+    for (let i = 0; i < teeth * 2; i++) {
+      const a = (i / (teeth * 2)) * Math.PI * 2
+      const rr = i % 2 ? r : r * 1.14
+      ctx.lineTo(Math.cos(a - 0.08) * rr, Math.sin(a - 0.08) * rr)
+      ctx.lineTo(Math.cos(a + 0.08) * rr, Math.sin(a + 0.08) * rr)
+    }
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = '#1d2027'
+    ctx.beginPath()
+    ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.arc(0, 0, r * 0.18, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  const cx = w * 0.5
+  const cy = h * 0.36
+  // Noyau lumineux.
+  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, w * 0.3)
+  glow.addColorStop(0, 'rgba(255, 160, 80, 0.55)')
+  glow.addColorStop(1, 'rgba(255, 160, 80, 0)')
+  ctx.fillStyle = glow
+  ctx.fillRect(0, 0, w, h)
+  gear(cx, cy, w * 0.17, 14, palette.burnt, 0.1)
+  gear(cx + w * 0.27, cy - h * 0.1, w * 0.09, 9, '#9aa4b2', 0.3)
+  gear(cx - w * 0.26, cy + h * 0.09, w * 0.11, 10, '#c9ced6', 0.2)
+  ctx.fillStyle = '#ffd08a'
+  ctx.beginPath()
+  ctx.arc(cx, cy, w * 0.035, 0, Math.PI * 2)
+  ctx.fill()
+
+  // Lignes de cote et étiquettes de la vue éclatée.
+  ctx.strokeStyle = 'rgba(255, 208, 138, 0.7)'
+  ctx.fillStyle = 'rgba(255, 208, 138, 0.9)'
+  ctx.font = uiFont(Math.round(w * 0.028), 700)
+  const labels: [number, number, number, number, string][] = [
+    [cx + w * 0.27, cy - h * 0.1, w * 0.93, h * 0.12, 'TURBINE'],
+    [cx - w * 0.26, cy + h * 0.09, w * 0.05, h * 0.55, 'GEARBOX'],
+    [cx, cy, w * 0.7, h * 0.56, 'CORE 01'],
+  ]
+  labels.forEach(([x1, y1, x2, y2, text]) => {
+    ctx.beginPath()
+    ctx.moveTo(x1, y1)
+    ctx.lineTo(x2, y2)
+    ctx.stroke()
+    ctx.textAlign = x2 > w / 2 ? 'right' : 'left'
+    ctx.fillText(text, x2, y2 - 8)
+  })
+  ctx.textAlign = 'left'
+
+  projectCaption(ctx, w, h, { title: 'AUTOMATA', index: 2, tagline: 'Interactive machine', ink: palette.cream, accent: palette.orange })
   addGrain(ctx, w, h, 10)
 }
 
+/** VOID : sphère de chrome liquide sur fond noir, reflets irisés. */
 const drawVoid: Draw = (ctx, w, h) => {
-  ctx.fillStyle = '#0c0a14'
+  ctx.fillStyle = '#08080c'
   ctx.fillRect(0, 0, w, h)
-
-  // Champ d'étoiles.
-  const rng = createRng(5)
-  for (let i = 0; i < 220; i++) {
-    ctx.fillStyle = `rgba(255,255,255,${rng.range(0.2, 0.9)})`
-    ctx.fillRect(rng.range(0, w), rng.range(0, h), rng.range(1, 3), rng.range(1, 3))
-  }
-
   const cx = w / 2
   const cy = h * 0.42
-  // Halo.
-  const halo = ctx.createRadialGradient(cx, cy, w * 0.1, cx, cy, w * 0.45)
-  halo.addColorStop(0, 'rgba(160, 110, 255, 0.55)')
-  halo.addColorStop(1, 'rgba(60, 20, 120, 0)')
-  ctx.fillStyle = halo
-  ctx.fillRect(0, 0, w, h)
+  const r = w * 0.27
 
-  // Disque d'accrétion : ellipses empilées violet → cyan.
-  for (let i = 0; i < 26; i++) {
-    const t = i / 25
-    ctx.strokeStyle = `hsla(${270 - t * 90}, 90%, ${60 + t * 15}%, ${0.75 - t * 0.4})`
-    ctx.lineWidth = 3
-    ctx.beginPath()
-    ctx.ellipse(cx, cy, w * (0.17 + t * 0.16), w * (0.05 + t * 0.045), -0.25, 0, Math.PI * 2)
-    ctx.stroke()
-  }
-  // Horizon des événements.
-  ctx.fillStyle = '#000'
+  // Contour « liquide » : rayon modulé par quelques sinus.
+  ctx.save()
   ctx.beginPath()
-  ctx.arc(cx, cy, w * 0.13, 0, Math.PI * 2)
+  for (let i = 0; i <= 120; i++) {
+    const a = (i / 120) * Math.PI * 2
+    const rr = r * (1 + Math.sin(a * 3) * 0.04 + Math.sin(a * 5 + 1) * 0.025)
+    ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr)
+  }
+  ctx.closePath()
+  // Chrome : reflet de studio (bandes claires/sombres) + liseré irisé.
+  const chrome = ctx.createLinearGradient(cx, cy - r, cx, cy + r)
+  chrome.addColorStop(0, '#f4f4f8')
+  chrome.addColorStop(0.35, '#9a9aa8')
+  chrome.addColorStop(0.5, '#1a1a22')
+  chrome.addColorStop(0.62, '#5a5a6a')
+  chrome.addColorStop(1, '#d8d8e4')
+  ctx.fillStyle = chrome
   ctx.fill()
-  ctx.strokeStyle = 'rgba(255, 220, 255, 0.9)'
-  ctx.lineWidth = 3
-  ctx.stroke()
+  ctx.clip()
+  const iris = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, r * 0.2, cx, cy, r * 1.05)
+  iris.addColorStop(0.7, 'rgba(0,0,0,0)')
+  iris.addColorStop(0.85, 'rgba(123, 94, 167, 0.55)')
+  iris.addColorStop(1, 'rgba(95, 208, 214, 0.7)')
+  ctx.fillStyle = iris
+  ctx.fillRect(0, 0, w, h)
+  // Reflet spéculaire.
+  ctx.fillStyle = 'rgba(255,255,255,0.85)'
+  ctx.beginPath()
+  ctx.ellipse(cx - r * 0.35, cy - r * 0.45, r * 0.22, r * 0.09, -0.5, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.restore()
 
-  projectCaption(ctx, w, h, { title: 'VOID', index: 3, tagline: 'Into the dark', ink: '#efe6ff', accent: palette.cyan })
+  // Points de particules autour.
+  const rng = createRng(5)
+  for (let i = 0; i < 160; i++) {
+    const a = rng.range(0, Math.PI * 2)
+    const d = r * rng.range(1.15, 1.9)
+    ctx.fillStyle = `rgba(220, 220, 255, ${rng.range(0.15, 0.6)})`
+    ctx.fillRect(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 2, 2)
+  }
+
+  projectCaption(ctx, w, h, { title: 'VOID', index: 3, tagline: 'Creative coding studio', ink: '#efe6ff', accent: palette.cyan })
   addGrain(ctx, w, h, 8)
 }
 
+/** ORBITAL : casque audio en contre-jour, anneau lumineux orange. */
 const drawOrbital: Draw = (ctx, w, h) => {
-  ctx.fillStyle = verticalGradient(ctx, 0, h, [[0, '#2d4f86'], [1, palette.navy]])
+  ctx.fillStyle = verticalGradient(ctx, 0, h, [[0, '#1b2236'], [1, '#0e121d']])
+  ctx.fillRect(0, 0, w, h)
+  const cx = w / 2
+  const cy = h * 0.44
+  const s = w * 0.3
+
+  // Halo derrière le produit.
+  const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, s * 1.6)
+  halo.addColorStop(0, 'rgba(243, 163, 92, 0.35)')
+  halo.addColorStop(1, 'rgba(243, 163, 92, 0)')
+  ctx.fillStyle = halo
   ctx.fillRect(0, 0, w, h)
 
-  const cx = w * 0.5
-  const cy = h * 0.4
-  // Orbites elliptiques inclinées.
-  ctx.strokeStyle = 'rgba(255, 241, 214, 0.55)'
-  ctx.lineWidth = 3
-  ;[0.3, 0.42, 0.55].forEach((r, i) => {
-    ctx.setLineDash(i === 1 ? [10, 10] : [])
-    ctx.beginPath()
-    ctx.ellipse(cx, cy, w * r, w * r * 0.38, -0.35, 0, Math.PI * 2)
-    ctx.stroke()
-  })
-  ctx.setLineDash([])
-
-  // Planète avec ombrage.
-  const planet = ctx.createRadialGradient(cx - w * 0.06, cy - w * 0.06, 0, cx, cy, w * 0.18)
-  planet.addColorStop(0, '#ffd08a')
-  planet.addColorStop(0.7, palette.orange)
-  planet.addColorStop(1, palette.burnt)
-  ctx.fillStyle = planet
+  // Arceau.
+  ctx.strokeStyle = '#4a5478'
+  ctx.lineWidth = s * 0.16
+  ctx.lineCap = 'round'
   ctx.beginPath()
-  ctx.arc(cx, cy, w * 0.17, 0, Math.PI * 2)
-  ctx.fill()
-  // Bandes de la planète.
-  ctx.save()
-  ctx.clip()
-  ctx.fillStyle = 'rgba(180, 80, 40, 0.35)'
-  ;[-0.06, 0.02, 0.09].forEach((o) => ctx.fillRect(cx - w * 0.2, cy + w * o, w * 0.4, w * 0.025))
-  ctx.restore()
+  ctx.arc(cx, cy + s * 0.15, s * 0.95, Math.PI * 1.08, Math.PI * 1.92)
+  ctx.stroke()
+  ctx.strokeStyle = '#8a93b5'
+  ctx.lineWidth = s * 0.05
+  ctx.beginPath()
+  ctx.arc(cx, cy + s * 0.15, s * 0.95, Math.PI * 1.12, Math.PI * 1.88)
+  ctx.stroke()
 
-  // Satellites.
-  const moons: [number, number, string][] = [
-    [0.3, 0.6, palette.cream], [0.42, 2.4, palette.cyan], [0.55, 4.1, palette.pink],
-  ]
-  moons.forEach(([r, a, color]) => {
-    const x = cx + Math.cos(a) * w * r * Math.cos(-0.35) - Math.sin(a) * w * r * 0.38 * Math.sin(-0.35)
-    const y = cy + Math.cos(a) * w * r * Math.sin(-0.35) + Math.sin(a) * w * r * 0.38 * Math.cos(-0.35)
-    ctx.fillStyle = color
+  // Coques + anneaux lumineux.
+  ;[-1, 1].forEach((side) => {
+    const x = cx + side * s * 0.88
+    const y = cy + s * 0.55
+    ctx.fillStyle = '#434c6e'
     ctx.beginPath()
-    ctx.arc(x, y, w * 0.028, 0, Math.PI * 2)
+    ctx.ellipse(x, y, s * 0.3, s * 0.42, 0, 0, Math.PI * 2)
     ctx.fill()
+    ctx.strokeStyle = palette.orange
+    ctx.lineWidth = s * 0.045
+    ctx.shadowColor = palette.orange
+    ctx.shadowBlur = 24
+    ctx.beginPath()
+    ctx.ellipse(x, y, s * 0.2, s * 0.3, 0, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.shadowBlur = 0
   })
 
-  projectCaption(ctx, w, h, { title: 'ORBITAL', index: 4, tagline: 'Gravity playground', ink: palette.cream, accent: palette.orange })
+  projectCaption(ctx, w, h, { title: 'ORBITAL', index: 4, tagline: 'Sound beyond limits', ink: palette.cream, accent: palette.orange })
   addGrain(ctx, w, h, 10)
 }
 
+/** NEXUS : univers numérique, planètes reliées par une trajectoire de caméra. */
 const drawNexus: Draw = (ctx, w, h) => {
-  ctx.fillStyle = '#e9efe0'
+  ctx.fillStyle = verticalGradient(ctx, 0, h, [[0, '#0b1426'], [1, '#13233b']])
   ctx.fillRect(0, 0, w, h)
-
-  // Nœuds disposés aléatoirement, reliés à leurs voisins proches.
   const rng = createRng(42)
-  const nodes = Array.from({ length: 26 }, () => ({
-    x: rng.range(w * 0.08, w * 0.92),
-    y: rng.range(h * 0.1, h * 0.62),
-    r: rng.range(5, 13),
-  }))
-  ctx.strokeStyle = 'rgba(47, 63, 102, 0.45)'
-  ctx.lineWidth = 2
-  nodes.forEach((a, i) =>
-    nodes.slice(i + 1).forEach((b) => {
-      if (Math.hypot(a.x - b.x, a.y - b.y) < w * 0.2) {
-        ctx.beginPath()
-        ctx.moveTo(a.x, a.y)
-        ctx.lineTo(b.x, b.y)
-        ctx.stroke()
-      }
-    }),
-  )
-  nodes.forEach((n, i) => {
-    ctx.fillStyle = i % 5 === 0 ? palette.burnt : i % 2 ? palette.green : palette.blue
+  for (let i = 0; i < 260; i++) {
+    ctx.fillStyle = `rgba(255,255,255,${rng.range(0.15, 0.8)})`
+    ctx.fillRect(rng.range(0, w), rng.range(0, h * 0.72), rng.range(1, 2.5), rng.range(1, 2.5))
+  }
+  // Trajectoire en pointillés qui relie les mondes.
+  const worlds: [number, number, number, string][] = [
+    [0.12, 0.6, 0.07, palette.orange],
+    [0.32, 0.38, 0.1, palette.green],
+    [0.55, 0.52, 0.075, palette.blue],
+    [0.75, 0.3, 0.06, palette.pink],
+    [0.9, 0.48, 0.045, palette.cyan],
+  ]
+  ctx.strokeStyle = 'rgba(160, 220, 200, 0.6)'
+  ctx.lineWidth = 3
+  ctx.setLineDash([10, 10])
+  ctx.beginPath()
+  worlds.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x * w, y * h) : ctx.lineTo(x * w, y * h)))
+  ctx.stroke()
+  ctx.setLineDash([])
+  worlds.forEach(([x, y, r, color]) => {
+    const g = ctx.createRadialGradient(x * w - r * w * 0.3, y * h - r * w * 0.3, 0, x * w, y * h, r * w)
+    g.addColorStop(0, '#ffffff')
+    g.addColorStop(0.25, color)
+    g.addColorStop(1, '#0b1426')
+    ctx.fillStyle = g
     ctx.beginPath()
-    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2)
+    ctx.arc(x * w, y * h, r * w, 0, Math.PI * 2)
     ctx.fill()
   })
-  // Nœud central (le « nexus »).
-  ctx.fillStyle = palette.navy
-  ctx.beginPath()
-  ctx.arc(w * 0.5, h * 0.36, 22, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.strokeStyle = palette.navy
+  // Anneau autour de la grande planète.
+  ctx.strokeStyle = 'rgba(200, 255, 220, 0.7)'
   ctx.lineWidth = 3
-  nodes.slice(0, 6).forEach((n) => {
-    ctx.beginPath()
-    ctx.moveTo(w * 0.5, h * 0.36)
-    ctx.lineTo(n.x, n.y)
-    ctx.stroke()
-  })
+  ctx.beginPath()
+  ctx.ellipse(0.32 * w, 0.38 * h, 0.16 * w, 0.035 * w, -0.3, 0, Math.PI * 2)
+  ctx.stroke()
 
-  projectCaption(ctx, w, h, { title: 'NEXUS', index: 5, tagline: 'Everything is connected', ink: palette.navy, accent: palette.green })
+  projectCaption(ctx, w, h, { title: 'NEXUS', index: 5, tagline: 'The digital universe', ink: palette.cream, accent: palette.green })
   addGrain(ctx, w, h, 10)
 }
 
-const PROJECT_DRAWERS: Record<ProjectId, Draw> = {
+/** Affiches des projets du mur ouest (Ilan Varo a son propre collage photo). */
+const PROJECT_DRAWERS: Record<Exclude<ProjectId, 'ilanvaro'>, Draw> = {
   summit: drawSummit,
   automata: drawAutomata,
   void: drawVoid,
@@ -297,8 +363,9 @@ const PROJECT_DRAWERS: Record<ProjectId, Draw> = {
 }
 
 /** Texture d'un projet, à la résolution adaptée à la taille du cadre. */
-export function projectArtTexture(id: ProjectId, [width, height]: [number, number]) {
-  return paintTexture(`project-${id}`, Math.round(width * PX_PER_METER), Math.round(height * PX_PER_METER), PROJECT_DRAWERS[id])
+export function projectArtTexture(id: ProjectId, size: [number, number]) {
+  if (id === 'ilanvaro') return photoCollageTexture(size)
+  return paintTexture(`project-${id}`, Math.round(size[0] * PX_PER_METER), Math.round(size[1] * PX_PER_METER), PROJECT_DRAWERS[id])
 }
 
 /* ------------------------------------------------------------------------ */

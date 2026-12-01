@@ -4,13 +4,14 @@ import * as THREE from 'three'
 import { BOUNDS, LAYOUT, type Vec3 } from '@/config/room'
 import { materials, printMaterial } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
-import { photoCollageTexture, POLAROID_SCENES, polaroidTexture } from '@/textures/artworks'
+import { projectById } from '@/config/projects'
+import { POLAROID_SCENES, polaroidTexture, projectArtTexture } from '@/textures/artworks'
 import { AlarmClock, VintageCamera, WallClock } from '../props/Decor'
-import { Frame } from '../props/Frame'
 import { CatBowl, GaiaCat } from '../props/Cat'
 import { BedsideLamp } from '../props/Lamps'
 import { Croissant, HandheldConsole } from '../props/Passions'
 import { SnakePlant } from '../props/Plants'
+import { ProjectFrame } from '../projects/ProjectFrame'
 
 /**
  * Coin nuit (mur est) + espace photographie.
@@ -136,14 +137,20 @@ function PolaroidString({ from, to }: { from: Vec3; to: Vec3 }) {
 }
 
 /** Espace photographie : grand cadre « Ilan Varo — Photographe ». */
-const PHOTO_SIZE: [number, number] = [1.3, 0.82]
-
+/**
+ * Espace photographie : grand cadre « Ilan Varo — Photographe », interactif
+ * comme les cadres du mur des projets (E ouvre la fiche du site).
+ */
 function PhotoWall() {
   const M = materials()
-  const texture = useMemo(() => photoCollageTexture(PHOTO_SIZE), [])
+  const project = projectById('ilanvaro')
+  const texture = useMemo(() => projectArtTexture('ilanvaro', project.size), [project.size])
   const { x, centerZ } = LAYOUT.photoWall
   return (
-    <Frame position={[x, 1.88, centerZ]} rotationY={-Math.PI / 2} size={PHOTO_SIZE} texture={texture} border={0.04} mat={0.045} frameMaterial={M.ink} />
+    // Repère du mur est : x local = z monde, z local vers la pièce.
+    <group position={[x, 0, 0]} rotation={[0, -Math.PI / 2, 0]}>
+      <ProjectFrame project={project} texture={texture} frameMaterial={M.ink} position={[centerZ, 1.88, 0]} />
+    </group>
   )
 }
 

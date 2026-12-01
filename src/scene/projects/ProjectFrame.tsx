@@ -8,6 +8,13 @@ import { Frame } from '../props/Frame'
 import { DYNAMIC } from '../StaticBatcher'
 import { openProject, projectFrames } from './projectFrames'
 
+/** Baguette et passe-partout un peu plus généreux pour les grands formats. */
+const FRAME_STYLE: Partial<Record<Project['id'], { border: number; mat: number }>> = {
+  summit: { border: 0.045, mat: 0.05 },
+  orbital: { border: 0.03, mat: 0.05 },
+  ilanvaro: { border: 0.04, mat: 0.045 },
+}
+
 interface ProjectFrameProps {
   project: Project
   texture: THREE.Texture
@@ -59,8 +66,8 @@ export function ProjectFrame({ project, texture, frameMaterial, position }: Proj
           <Frame
             size={project.size}
             texture={texture}
-            border={project.id === 'summit' ? 0.045 : 0.03}
-            mat={project.id === 'summit' || project.id === 'orbital' ? 0.05 : 0.03}
+            border={FRAME_STYLE[project.id]?.border ?? 0.03}
+            mat={FRAME_STYLE[project.id]?.mat ?? 0.03}
             frameMaterial={frameMaterial}
           />
         </Interactable>
