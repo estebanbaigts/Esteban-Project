@@ -1,9 +1,11 @@
 import { useFrame, useThree } from '@react-three/fiber'
+import { getAudio } from '@/audio/sound'
 
 /**
  * Mode `?debug` : expose les statistiques de rendu de la frame précédente sur
  * `window.__renderInfo` (draw calls, triangles, lumières) pour profiler la
- * scène depuis la console ou un test automatisé.
+ * scène depuis la console ou un test automatisé, ainsi que le cœur audio sur
+ * `window.__audio` (pour mesurer le signal produit).
  */
 export function DebugProbe() {
   const gl = useThree((s) => s.gl)
@@ -28,6 +30,7 @@ export function DebugProbe() {
       shadowAutoUpdate: gl.shadowMap.autoUpdate,
     }
     ;(window as unknown as { __scene: object }).__scene = scene
+    ;(window as unknown as { __audio: typeof getAudio }).__audio = getAudio
     gl.info.reset()
   })
   return null

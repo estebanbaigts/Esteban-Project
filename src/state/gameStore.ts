@@ -8,15 +8,17 @@ import { createStore } from './createStore'
  * - `hasEntered`  : il est déjà entré une fois (l'accueil devient « pause ») ;
  * - `focused`     : objet interactif actuellement visé (null sinon) ;
  * - `radioOpen`   : le panneau de la radio est affiché ;
- * - `radioPlaying`: la musique joue (remonté par le lecteur Spotify) ;
+ * - `radioPlaying`: la radio joue une de ses stations (musique générée) ;
+ * - `spotifyPlaying`: le lecteur Spotify (panneau) joue ;
+ * - `radioStation` / `radioBpm` : station en cours et son tempo (anime la radio) ;
  * - `sensitivity` : multiplicateur de vitesse de la souris (réglable, mémorisé) ;
  * - `soundOn`     : bruitages activés (touche M).
  */
 
 export interface FocusTarget {
   id: string
-  /** Libellé de l'action affiché dans le HUD (« Allumer la radio »…). */
-  label: string
+  /** Actions affichées dans le HUD : touche + libellé (« E · Allumer la radio »…). */
+  actions: { keyLabel: string; label: string }[]
 }
 
 const SENSITIVITY_KEY = 'estebans-room:sensitivity'
@@ -38,6 +40,9 @@ export const gameStore = createStore({
   focused: null as FocusTarget | null,
   radioOpen: false,
   radioPlaying: false,
+  radioStation: 0,
+  spotifyPlaying: false,
+  radioBpm: 76,
   sensitivity: readSensitivity(),
   soundOn: true,
 })

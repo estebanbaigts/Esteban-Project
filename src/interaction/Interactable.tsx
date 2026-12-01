@@ -1,31 +1,37 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import type * as THREE from 'three'
-import { interactables } from './registry'
+import { interactables, type InteractAction } from './registry'
 
 interface InteractableProps {
   id: string
-  /** Action affichée dans le HUD quand l'objet est visé. */
-  label: string
-  onInteract: () => void
+  /** Actions disponibles quand l'objet est visé (la première est l'action principale, E). */
+  actions: InteractAction[]
   children: ReactNode
 }
 
 /**
- * Rend ses enfants interactifs : quand le visiteur les vise et appuie sur E,
- * `onInteract` est appelé. Servira aussi aux cadres de projets.
+ * Rend ses enfants interactifs : quand le visiteur les vise, le HUD affiche
+ * les actions possibles et la touche correspondante les déclenche.
+ * Servira aussi aux cadres de projets.
  */
-export function Interactable({ id, label, onInteract, children }: InteractableProps) {
+export function Interactable({ id, actions, children }: InteractableProps) {
   const group = useRef<THREE.Group>(null)
-  // L'action la plus récente est toujours appelée, sans ré-enregistrer l'objet.
-  const action = useRef(onInteract)
-  action.current = onInteract
+  // Signature des libellés : on ne ré-enregistre que si le texte change.
+  const signature = actions.map((a) => `${a.code}:${a.label}`).join('|')
+  const latest = useRef(actions)
+  latest.current = actions
 
   useEffect(() => {
-    interactables.set(id, { id, label, object: group.current!, onInteract: () => action.current() })
+    interactables.set(id, {
+      id,
+      object: group.current!,
+      // Les `run` délèguent toujours à la version la plus récente des actions.
+      actions: latest.current.map((a, i) => ({ ...a, run: () => latest.current[i]?.run() })),
+    })
     return () => {
       interactables.delete(id)
     }
-  }, [id, label])
+  }, [id, signature])
 
   return <group ref={group}>{children}</group>
 }

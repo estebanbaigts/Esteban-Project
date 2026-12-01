@@ -2,7 +2,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { FLAGS } from '@/config/flags'
-import { gameStore } from '@/state/gameStore'
+import { gameStore, type FocusTarget } from '@/state/gameStore'
 import { interactables } from './registry'
 
 /** Distance maximale d'interaction (m). */
@@ -12,9 +12,11 @@ const INTERVAL = 0.1
 
 const CENTER = new THREE.Vector2(0, 0)
 
+const signature = (f: FocusTarget | null) => (f ? `${f.id}:${f.actions.map((a) => a.label).join('|')}` : '')
+
 /**
  * Détecte l'objet interactif au centre de l'écran (point de visée) et
- * déclenche son action avec la touche E.
+ * déclenche ses actions avec les touches correspondantes (E, R, F…).
  */
 export function InteractionSystem() {
   const camera = useThree((s) => s.camera)
@@ -32,7 +34,7 @@ export function InteractionSystem() {
 
     const { focused } = gameStore.get()
     const isPlaying = gameStore.get().isPlaying || FLAGS.autostart
-    let next: { id: string; label: string } | null = null
+    let next: FocusTarget | null = null
 
     if (isPlaying && interactables.size > 0) {
       raycaster.setFromCamera(CENTER, camera)
@@ -48,18 +50,24 @@ export function InteractionSystem() {
           }
           return false
         })
-        if (entry) next = { id: entry.id, label: entry.label }
+        if (entry) next = { id: entry.id, actions: entry.actions.map(({ keyLabel, label }) => ({ keyLabel, label })) }
       }
     }
 
-    if (next?.id !== focused?.id) gameStore.set({ focused: next })
+    // Mise à jour si la cible OU ses libellés changent (ex. « Allumer » → « Éteindre »).
+    if (signature(next) !== signature(focused)) gameStore.set({ focused: next })
   })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.code !== 'KeyE' || e.repeat) return
+      if (e.repeat) return
       const { isPlaying, focused } = gameStore.get()
-      if ((isPlaying || FLAGS.autostart) && focused) interactables.get(focused.id)?.onInteract()
+      if (!(isPlaying || FLAGS.autostart) || !focused) return
+      const action = interactables.get(focused.id)?.actions.find((a) => a.code === e.code)
+      if (action) {
+        e.preventDefault()
+        action.run()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

@@ -31,6 +31,14 @@ export function unlockAudio() {
   if (ctx.state === 'suspended') void ctx.resume()
 }
 
+/**
+ * Accès au cœur audio (contexte, sortie principale, bruit blanc partagé)
+ * pour les autres modules (radio). `null` tant que le son n'est pas débloqué.
+ */
+export function getAudio() {
+  return ctx && master && noise ? { ctx, master, noise } : null
+}
+
 function applyMute(on: boolean) {
   if (master && ctx) master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.05)
 }

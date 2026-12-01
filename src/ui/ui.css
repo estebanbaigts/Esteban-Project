@@ -407,3 +407,15 @@
 @media (prefers-reduced-motion: reduce) {
   .radio-vinyl { animation: none; }
 }
+
+/* Invite d'interaction à plusieurs actions (E · R · F). */
+.hud-prompt {
+  gap: 14px;
+  padding: 6px 16px 6px 6px;
+}
+
+.hud-prompt span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

@@ -41,7 +41,7 @@ type PlayerMode = 'idle' | 'loading' | 'api' | 'fallback'
 
 export function RadioPanel() {
   const open = gameStore.use((s) => s.radioOpen)
-  const playing = gameStore.use((s) => s.radioPlaying)
+  const playing = gameStore.use((s) => s.spotifyPlaying)
   const [mode, setMode] = useState<PlayerMode>('idle')
   const host = useRef<HTMLDivElement>(null)
   const controller = useRef<SpotifyController | null>(null)
@@ -62,7 +62,7 @@ export function RadioPanel() {
       api.createController(target, { uri: PLAYLIST.uri, width: '100%', height: 352 }, (c) => {
         window.clearTimeout(fallback)
         controller.current = c
-        c.addListener('playback_update', (e) => gameStore.set({ radioPlaying: !e.data.isPaused }))
+        c.addListener('playback_update', (e) => gameStore.set({ spotifyPlaying: !e.data.isPaused }))
         setMode('api')
       })
     }

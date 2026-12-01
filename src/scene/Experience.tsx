@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { Physics } from '@react-three/rapier'
 import { Suspense, useState } from 'react'
 import * as THREE from 'three'
+import { AudioListenerSync } from '@/audio/AudioListenerSync'
 import { FLAGS } from '@/config/flags'
 import { InteractionSystem } from '@/interaction/InteractionSystem'
 import { RoomColliders } from '@/physics/RoomColliders'
@@ -66,6 +67,7 @@ export function Experience() {
       </Suspense>
 
       <InteractionSystem />
+      <AudioListenerSync />
       {/* pointerSpeed : sensibilité de la souris, réglable depuis l'écran de pause */}
       <PointerLockControls selector=".lock-trigger" pointerSpeed={sensitivity} onLock={handleLock} onUnlock={handleUnlock} />
       <PostFX quality={degraded ? 'low' : 'high'} />

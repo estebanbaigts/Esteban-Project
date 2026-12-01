@@ -1,8 +1,9 @@
 import { RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import type { Vec3 } from '@/config/room'
+import { radio } from '@/audio/radio'
 import { Interactable } from '@/interaction/Interactable'
 import { materials } from '@/materials/library'
 import { gameStore } from '@/state/gameStore'
@@ -12,8 +13,10 @@ import { DYNAMIC } from '../StaticBatcher'
 /**
  * Radio rétro en bois : l'objet qui lance la playlist d'Esteban.
  *
- * Viser + E ouvre le lecteur (panneau HTML). Quand la musique joue, le
- * cadran s'allume, la radio « pulse » au rythme et des notes s'envolent.
+ * Viser + E l'allume : la musique est générée en direct et diffusée depuis
+ * la radio elle-même (son spatialisé). R change de station, F ouvre la
+ * playlist Spotify. Quand la musique joue, le cadran s'allume, la radio
+ * pulse exactement sur les temps et des notes s'envolent.
  * Repère local : façade vers +z.
  */
 
@@ -41,6 +44,16 @@ export function Radio({ position, rotationY = 0 }: { position?: Vec3; rotationY?
   const body = useRef<THREE.Group>(null)
   const notes = useRef<THREE.Group>(null)
   const glow = useRef(0)
+  const root = useRef<THREE.Group>(null)
+  const isOn = gameStore.use((s) => s.radioPlaying)
+
+  // Le son doit partir de la radio : on transmet sa position monde au moteur.
+  useLayoutEffect(() => {
+    const p = new THREE.Vector3()
+    root.current!.updateWorldMatrix(true, false)
+    root.current!.getWorldPosition(p)
+    radio.setPosition(p.x, p.y + 0.1, p.z)
+  }, [])
 
   // Matériaux propres à la radio : cadran et notes s'allument avec la musique.
   const dial = useMemo(
@@ -72,7 +85,8 @@ export function Radio({ position, rotationY = 0 }: { position?: Vec3; rotationY?
   }, [])
 
   useFrame(({ clock }, dt) => {
-    const playing = gameStore.get().radioPlaying
+    const { radioPlaying, spotifyPlaying } = gameStore.get()
+    const playing = radioPlaying || spotifyPlaying
     const t = clock.elapsedTime
     // Transition douce allumé/éteint.
     glow.current = THREE.MathUtils.damp(glow.current, playing ? 1 : 0, 4, dt)
@@ -81,7 +95,8 @@ export function Radio({ position, rotationY = 0 }: { position?: Vec3; rotationY?
     if (notes.current) notes.current.visible = glow.current > 0.02
 
     if (body.current) {
-      const beat = playing ? Math.abs(Math.sin(t * Math.PI * 1.9)) * 0.025 : 0
+      // Impulsion sur chaque temps de la musique, qui retombe aussitôt.
+      const beat = radioPlaying ? Math.exp(-radio.beatPhase() * 7) * 0.03 : spotifyPlaying ? Math.abs(Math.sin(t * 6)) * 0.02 : 0
       body.current.scale.set(1 + beat * 0.5, 1 + beat, 1 + beat * 0.5)
     }
     // Les notes montent en boucle, chacune décalée dans le temps.
@@ -93,15 +108,22 @@ export function Radio({ position, rotationY = 0 }: { position?: Vec3; rotationY?
     })
   })
 
-  const open = () => {
+  const openSpotify = () => {
+    radio.stop()
     gameStore.set({ radioOpen: true })
     // Libère la souris pour pouvoir cliquer dans le lecteur.
     document.exitPointerLock()
   }
 
+  const actions = [
+    { code: 'KeyE', keyLabel: 'E', label: isOn ? 'Éteindre la radio' : 'Allumer la radio', run: () => radio.toggle() },
+    { code: 'KeyR', keyLabel: 'R', label: 'Changer de station', run: () => radio.nextStation() },
+    { code: 'KeyF', keyLabel: 'F', label: 'Ma playlist Spotify', run: openSpotify },
+  ]
+
   return (
-    <group position={position} rotation={[0, rotationY, 0]} userData={DYNAMIC}>
-      <Interactable id="radio" label="Écouter la radio" onInteract={open}>
+    <group ref={root} position={position} rotation={[0, rotationY, 0]} userData={DYNAMIC}>
+      <Interactable id="radio" actions={actions}>
         <group ref={body}>
           {/* Caisse en bois aux angles très arrondis */}
           <RoundedBox args={[0.34, 0.2, 0.14]} radius={0.04} smoothness={4} position={[0, 0.1, 0]} material={M.woodMid} castShadow receiveShadow />

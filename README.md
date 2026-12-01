@@ -30,7 +30,7 @@ Puis ouvrir l'URL affichée (par défaut http://localhost:5173).
 | ------------------------ | ---------------------- |
 | Z Q S D / W A S D / ↑←↓→ | se déplacer            |
 | Souris                   | regarder autour        |
-| E                        | interagir (viser l'objet avec le point central) |
+| E (R, F)                 | interagir (viser l'objet avec le point central) |
 | Maj                      | marcher plus vite      |
 | M                        | couper / remettre le son |
 | Échap                    | pause                  |
@@ -40,15 +40,31 @@ La sensibilité de la souris se règle sur l'écran d'accueil / de pause
 
 ### La radio
 
-Sur le buffet du mur des projets : viser la radio et appuyer sur **E** ouvre la
-playlist Spotify d'Esteban (identifiant dans `src/config/music.ts`). La musique
-continue pendant la visite, la radio s'anime quand elle joue. Sans compte
-Spotify connecté dans le navigateur, Spotify ne diffuse que des extraits de
-30 secondes.
+Sur le buffet du mur des projets. Viser la radio puis :
 
-Si le lecteur intégré est bloqué (bloqueur de contenu, page hôte qui
-interdit les contenus tiers), une carte « Écouter sur Spotify » ouvre la
-playlist dans un nouvel onglet.
+| Touche | Action |
+| ------ | ------ |
+| **E**  | allumer / éteindre |
+| **R**  | changer de station |
+| **F**  | ouvrir la playlist Spotify d'Esteban |
+
+La musique des stations est **générée en direct** par la Web Audio API
+(accords, basse, batterie, mélodie, craquements de vinyle — aucun fichier,
+aucun service externe) et **diffusée depuis la radio** : le son est
+spatialisé, plus fort quand on s'approche et placé à gauche ou à droite selon
+le regard. Elle fonctionne donc partout, et ne se répète jamais à l'identique.
+
+- **Lo-fi Chambre** : lo-fi chill, swing léger, souffle de vinyle (76 BPM) ;
+- **Tokyo Night** : city pop japonaise des années 80 (102 BPM).
+
+Les stations se décrivent en quelques lignes dans `src/audio/stations.ts`
+(tempo, grille d'accords, rythmique…) : facile d'en ajouter.
+
+La playlist Spotify (identifiant dans `src/config/music.ts`) s'ouvre dans un
+panneau : Spotify ne permet pas de récupérer son flux audio, elle ne peut donc
+pas sortir « de la radio » en son 3D. Sans compte Spotify connecté, Spotify ne
+diffuse que des extraits de 30 s ; là où son lecteur est bloqué, une carte
+« Écouter sur Spotify » ouvre la playlist dans un nouvel onglet.
 
 ### Son
 
@@ -100,7 +116,7 @@ src/
 │   ├── room/            # Architecture : murs percés, fenêtre, porte, radiateur
 │   ├── props/           # Objets : plantes, livres, lampes, cadres, Gaïa, radio, passions…
 │   └── zones/           # Bureau, mur des projets, coin nuit, software, détente, affiches
-├── audio/           # Bruitages synthétisés (pas)
+├── audio/           # Son : pas, radio générative spatialisée, stations
 ├── ui/              # Écran d'accueil / pause (GSAP), HUD, lecteur de la radio
 └── hooks/
 ```

@@ -1,3 +1,4 @@
+import { STATIONS } from '@/audio/stations'
 import { gameStore } from '@/state/gameStore'
 
 /**
@@ -7,18 +8,25 @@ import { gameStore } from '@/state/gameStore'
  */
 export function Hud({ visible }: { visible: boolean }) {
   const focused = gameStore.use((s) => s.focused)
-  const playing = gameStore.use((s) => s.radioPlaying)
+  const playing = gameStore.use((s) => s.radioPlaying || s.spotifyPlaying)
   const soundOn = gameStore.use((s) => s.soundOn)
+  const station = gameStore.use((s) => s.radioStation)
+  const spotify = gameStore.use((s) => s.spotifyPlaying)
+  const stationLabel = spotify ? 'La playlist d’Esteban (Spotify)' : `${STATIONS[station].name} — ${STATIONS[station].mood}`
 
   return (
     <div className={`hud ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
       <div className={`hud-crosshair ${focused ? 'is-active' : ''}`} />
       {focused && (
-        <p className="hud-prompt">
-          <kbd>E</kbd> {focused.label}
-        </p>
+        <div className="hud-prompt">
+          {focused.actions.map(({ keyLabel, label }) => (
+            <span key={keyLabel}>
+              <kbd>{keyLabel}</kbd> {label}
+            </span>
+          ))}
+        </div>
       )}
-      {playing && <p className="hud-music">♪ La playlist d’Esteban</p>}
+      {playing && <p className="hud-music">♪ {stationLabel}</p>}
       <p className="hud-hint">ZQSD · Souris · E interagir · Maj courir · M son {soundOn ? 'activé' : 'coupé'} · Échap pause</p>
     </div>
   )
