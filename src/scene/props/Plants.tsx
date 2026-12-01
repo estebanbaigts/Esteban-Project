@@ -1,12 +1,14 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import type { Vec3 } from '@/config/room'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { materials } from '@/materials/library'
+import { palette } from '@/theme/palette'
 import { createRng } from '@/utils/random'
 
 /**
  * Plantes stylisées : pot en terre cuite tourné, monstera, sansevieria,
- * cactus, succulente et pothos retombant.
+ * cactus, succulente, pothos retombant, ficus lyrata et suspensions.
  *
  * Les feuilles sont des formes 2D (THREE.Shape) légèrement courbées : un
  * rendu « papier découpé » qui colle à la direction artistique.
@@ -238,55 +240,190 @@ export function Succulent({ position, rotationY = 0, scale = 1 }: PlantProps) {
   )
 }
 
+/* ------------------------------------------------------------------------ */
+/* Feuillage instancié                                                       */
+/* ------------------------------------------------------------------------ */
+
+/** Placement d'une feuille : position, rotation (Euler), échelle, teinte. */
+interface LeafPlacement {
+  position: THREE.Vector3
+  rotation: THREE.Euler
+  scale: number
+  color: string
+}
+
+const LEAF_TINTS = [palette.leaf, palette.leafDark, '#7fb069', palette.green]
+
+/** Matériau blanc commun, teinté feuille par feuille via `instanceColor`. */
+let leafInstanceMaterial: THREE.MeshStandardMaterial | null = null
+function getLeafInstanceMaterial() {
+  leafInstanceMaterial ??= new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.6, side: THREE.DoubleSide })
+  return leafInstanceMaterial
+}
+
 /**
- * Pothos retombant : des lianes (courbes) qui descendent d'un pot posé sur
- * une étagère, avec des feuilles réparties le long de chaque liane.
+ * Toutes les feuilles d'une plante en un seul `InstancedMesh` : une plante
+ * de 50 feuilles coûte 1 draw call au lieu de 50. Indispensable pour garder
+ * une chambre très végétalisée fluide.
  */
-export function TrailingPothos({ position, rotationY = 0, scale = 1, seed = 3, drop = 0.6 }: PlantProps & { drop?: number }) {
+function LeafInstances({ geometry, leaves, castShadow = true }: { geometry: THREE.BufferGeometry; leaves: LeafPlacement[]; castShadow?: boolean }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  useLayoutEffect(() => {
+    const mesh = ref.current!
+    const m = new THREE.Matrix4()
+    const q = new THREE.Quaternion()
+    const scale = new THREE.Vector3()
+    const color = new THREE.Color()
+    leaves.forEach((leaf, i) => {
+      m.compose(leaf.position, q.setFromEuler(leaf.rotation), scale.setScalar(leaf.scale))
+      mesh.setMatrixAt(i, m)
+      mesh.setColorAt(i, color.set(leaf.color))
+    })
+    mesh.instanceMatrix.needsUpdate = true
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
+    mesh.computeBoundingSphere()
+  }, [leaves])
+  return <instancedMesh ref={ref} args={[geometry, getLeafInstanceMaterial(), leaves.length]} castShadow={castShadow} />
+}
+
+/**
+ * Pothos retombant : des lianes (courbes) qui descendent d'un pot, avec des
+ * feuilles réparties le long de chaque liane. Lianes fusionnées en une
+ * géométrie, feuilles instanciées → 3 draw calls par plante.
+ */
+export function TrailingPothos({ position, rotationY = 0, scale = 1, seed = 3, drop = 0.6, vineCount = 5 }: PlantProps & { drop?: number; vineCount?: number }) {
   const M = materials()
   const leaf = useSmallLeaf()
-  const vines = useMemo(() => {
+  const { vines, leaves } = useMemo(() => {
     const rng = createRng(seed)
-    return Array.from({ length: 5 }, (_, v) => {
-      const side = rng.range(-0.12, 0.12)
+    const tubes: THREE.BufferGeometry[] = []
+    const placements: LeafPlacement[] = []
+    for (let v = 0; v < vineCount; v++) {
+      const angle = (v / vineCount) * Math.PI * 2 + rng.range(-0.4, 0.4)
+      // Les lianes partent dans toutes les directions, un peu plus vers l'avant.
+      const dir = new THREE.Vector2(Math.sin(angle) * 0.8, Math.cos(angle) * 0.5 + 0.5)
       const length = drop * rng.range(0.6, 1.1)
-      const points = [
-        new THREE.Vector3(side * 0.4, 0.1, 0),
-        new THREE.Vector3(side, 0.06, 0.1),
-        new THREE.Vector3(side * 1.2, -length * 0.5, 0.14 + rng.range(0, 0.04)),
-        new THREE.Vector3(side * 1.4 + rng.range(-0.05, 0.05), -length, 0.12),
-      ]
-      const curve = new THREE.CatmullRomCurve3(points)
-      const leaves = Array.from({ length: 9 }, (_, i) => {
-        const t = (i + 0.5) / 9
-        return { p: curve.getPoint(t), rot: rng.range(-1, 1), flip: (i + v) % 2 === 0 }
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(dir.x * 0.04, 0.1, dir.y * 0.04),
+        new THREE.Vector3(dir.x * 0.1, 0.06, dir.y * 0.1),
+        new THREE.Vector3(dir.x * 0.14, -length * 0.5, dir.y * 0.14 + rng.range(0, 0.03)),
+        new THREE.Vector3(dir.x * 0.16 + rng.range(-0.04, 0.04), -length, dir.y * 0.13),
+      ])
+      tubes.push(new THREE.TubeGeometry(curve, 16, 0.004, 4))
+      for (let i = 0; i < 9; i++) {
+        const flip = (i + v) % 2 === 0
+        placements.push({
+          position: curve.getPoint((i + 0.5) / 9),
+          rotation: new THREE.Euler(0.3, angle + (flip ? 0.6 : -0.6), rng.range(-1, 1) + (flip ? 2.2 : -2.2)),
+          scale: rng.range(0.9, 1.2),
+          color: rng.pick(LEAF_TINTS),
+        })
+      }
+    }
+    // Touffe au-dessus du pot.
+    for (let i = 0; i < 8; i++) {
+      placements.push({
+        position: new THREE.Vector3(Math.cos(i) * 0.04, 0.1, Math.sin(i) * 0.04),
+        rotation: new THREE.Euler(-0.6, i, 0),
+        scale: 1.4,
+        color: rng.pick(LEAF_TINTS),
       })
-      return { tube: new THREE.TubeGeometry(curve, 16, 0.004, 4), leaves }
-    })
-  }, [seed, drop])
+    }
+    return { vines: mergeGeometries(tubes), leaves: placements }
+  }, [seed, drop, vineCount])
 
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
       <Pot radius={0.08} height={0.11} material={M.ceramicGreen} />
-      {vines.map(({ tube, leaves }, i) => (
-        <group key={i}>
-          <mesh geometry={tube} material={M.leafDark} />
-          {leaves.map(({ p, rot, flip }, j) => (
-            <mesh
-              key={j}
-              geometry={leaf}
-              position={p}
-              rotation={[0.3, flip ? 0.6 : -0.6, rot + (flip ? 2.2 : -2.2)]}
-              material={j % 3 ? M.leaf : M.leafLight}
-              castShadow
-            />
-          ))}
-        </group>
-      ))}
-      {/* Touffe au-dessus du pot */}
-      {Array.from({ length: 7 }, (_, i) => (
-        <mesh key={i} geometry={leaf} position={[Math.cos(i) * 0.04, 0.1, Math.sin(i) * 0.04]} rotation={[-0.6, i, 0]} scale={1.4} material={M.leaf} />
-      ))}
+      <mesh geometry={vines} material={M.leafDark} />
+      <LeafInstances geometry={leaf} leaves={leaves} />
+    </group>
+  )
+}
+
+/** Grande feuille ovale du ficus lyrata, légèrement creusée. */
+function useFiddleLeaf() {
+  return useMemo(() => {
+    const s = new THREE.Shape()
+    s.moveTo(0, 0)
+    s.bezierCurveTo(-0.08, 0.02, -0.11, 0.16, -0.07, 0.24)
+    s.bezierCurveTo(-0.04, 0.29, 0.04, 0.29, 0.07, 0.24)
+    s.bezierCurveTo(0.11, 0.16, 0.08, 0.02, 0, 0)
+    const g = new THREE.ShapeGeometry(s, 8)
+    const pos = g.attributes.position
+    for (let i = 0; i < pos.count; i++) pos.setZ(i, -Math.abs(pos.getX(i)) * 0.5)
+    g.computeVertexNormals()
+    return g
+  }, [])
+}
+
+/**
+ * Ficus lyrata (figuier lyre) : petit arbre d'intérieur au tronc fin et aux
+ * grandes feuilles étagées — il apporte de la hauteur à la végétation.
+ */
+export function FiddleLeafFig({ position, rotationY = 0, scale = 1, seed = 9 }: PlantProps) {
+  const M = materials()
+  const leaf = useFiddleLeaf()
+  const { trunk, leaves } = useMemo(() => {
+    const rng = createRng(seed)
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.28, 0),
+      new THREE.Vector3(0.03, 0.8, 0.02),
+      new THREE.Vector3(-0.02, 1.3, -0.01),
+      new THREE.Vector3(0.02, 1.62, 0.02),
+    ])
+    const placements: LeafPlacement[] = []
+    for (let i = 0; i < 34; i++) {
+      // Feuilles plus nombreuses vers le haut, disposées en spirale.
+      const t = 0.35 + Math.pow(i / 33, 0.7) * 0.65
+      const p = curve.getPoint(t)
+      const angle = i * 2.4
+      const out = 0.04 + (1 - t) * 0.08
+      placements.push({
+        position: p.add(new THREE.Vector3(Math.cos(angle) * out, 0, Math.sin(angle) * out)),
+        rotation: new THREE.Euler(rng.range(0.5, 1.1), -angle + Math.PI / 2, rng.range(-0.3, 0.3), 'YXZ'),
+        scale: rng.range(0.85, 1.25),
+        color: rng.pick([palette.leafDark, palette.leaf, palette.leafDark]),
+      })
+    }
+    return { trunk: new THREE.TubeGeometry(curve, 20, 0.018, 6), leaves: placements }
+  }, [seed])
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      <Pot radius={0.2} height={0.34} material={M.ceramicCream} />
+      <mesh geometry={trunk} material={M.woodDark} castShadow />
+      <LeafInstances geometry={leaf} leaves={leaves} />
+    </group>
+  )
+}
+
+/**
+ * Suspension en macramé accrochée au plafond : quatre cordelettes, un pot
+ * et un pothos qui retombe.
+ */
+export function HangingPlanter({ position, drop = 0.7, seed = 21 }: { position: Vec3; drop?: number; seed?: number }) {
+  const M = materials()
+  const [x, ceilingY, z] = position
+  const potY = ceilingY - drop
+  const cords = useMemo(() => {
+    const top = new THREE.Vector3(0, drop, 0)
+    return [0, 1, 2, 3].map((i) => {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4
+      const bottom = new THREE.Vector3(Math.cos(a) * 0.1, 0.06, Math.sin(a) * 0.1)
+      return new THREE.TubeGeometry(new THREE.LineCurve3(top, bottom), 1, 0.004, 4)
+    })
+  }, [drop])
+  const merged = useMemo(() => mergeGeometries(cords), [cords])
+
+  return (
+    <group position={[x, potY, z]}>
+      <mesh geometry={merged} material={M.fabricBeige} />
+      {/* Anneau d'accroche */}
+      <mesh position={[0, drop, 0]} material={M.brass}>
+        <torusGeometry args={[0.02, 0.004, 6, 16]} />
+      </mesh>
+      <TrailingPothos seed={seed} drop={0.55} vineCount={6} />
     </group>
   )
 }

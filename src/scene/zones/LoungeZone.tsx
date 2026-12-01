@@ -10,7 +10,7 @@ import { GameController, Globe, Mug, WallSkateboard } from '../props/Decor'
 import { AstronautFigurine, RubberDuck } from '../props/Figurines'
 import { Poster } from '../props/Frame'
 import { FloorLamp, PaperLantern } from '../props/Lamps'
-import { Cactus, Monstera, Succulent, TrailingPothos } from '../props/Plants'
+import { Cactus, FiddleLeafFig, HangingPlanter, Monstera, SnakePlant, Succulent, TrailingPothos } from '../props/Plants'
 
 /**
  * Espace détente au centre et au sud de la pièce : tapis rond, pouf poire,
@@ -186,7 +186,26 @@ export function LoungeZone() {
         <Monstera rotationY={0.6} seed={4} scale={1.05} />
       </Prop>
 
+      {/* --- Végétation supplémentaire : la chambre est une petite jungle --- */}
+      {/* Ficus lyre entre l'espace software et la bibliothèque */}
+      <Prop position={[-1.3, 0, BOUNDS.maxZ - 0.38]} colliders={[{ size: [0.45, 1.6, 0.45], position: [0, 0.8, 0] }]}>
+        <FiddleLeafFig rotationY={0.8} />
+      </Prop>
+      {/* Seconde monstera dans l'angle sud-est, près de la porte */}
+      <Prop position={[BOUNDS.maxX - 0.4, 0, 2.05]} colliders={[{ size: [0.5, 1, 0.5], position: [0, 0.5, 0] }]}>
+        <Monstera rotationY={2.2} seed={12} scale={0.9} />
+      </Prop>
+      {/* Sansevieria sous le coin horreur */}
+      <Prop position={[BOUNDS.minX + 0.3, 0, -1.75]} colliders={[{ size: [0.4, 0.8, 0.4], position: [0, 0.4, 0] }]}>
+        <SnakePlant seed={15} scale={0.95} />
+      </Prop>
+      {/* Suspensions en macramé accrochées au plafond */}
+      <HangingPlanter position={[0.12, ROOM.height, BOUNDS.minZ + 0.4]} drop={0.62} seed={31} />
+      <HangingPlanter position={[2.6, ROOM.height, BOUNDS.minZ + 0.42]} drop={0.55} seed={32} />
+      <HangingPlanter position={[BOUNDS.minX + 0.35, ROOM.height, BOUNDS.maxZ - 0.35]} drop={0.6} seed={33} />
+
       {/* Plantes sur le rebord de fenêtre */}
+      <TrailingPothos position={[WINDOW.centerX, WINDOW.sillY, BOUNDS.minZ + 0.04]} drop={0.32} seed={27} />
       <Cactus position={[WINDOW.centerX - 0.55, WINDOW.sillY, BOUNDS.minZ + 0.05]} scale={1.2} />
       <Succulent position={[WINDOW.centerX + 0.45, WINDOW.sillY, BOUNDS.minZ + 0.06]} scale={1.3} />
 
