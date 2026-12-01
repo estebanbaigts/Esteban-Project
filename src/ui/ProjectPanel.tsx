@@ -67,7 +67,7 @@ export function ProjectPanel() {
         <div ref={content} className="project-content">
           <p className="project-kicker">
             <span>
-              Projet {String(index).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+              Projet {String(index).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')} · {project.platform}
             </span>
             {project.draft && <span className="project-draft">Contenu provisoire</span>}
           </p>
@@ -91,7 +91,7 @@ export function ProjectPanel() {
           <div className="project-links">
             {project.demoUrl && (
               <a className="project-link is-primary" href={project.demoUrl} target="_blank" rel="noreferrer">
-                Voir la démo ↗
+                {project.demoLabel ?? 'Voir la démo'} ↗
               </a>
             )}
             {project.githubUrl && (
@@ -99,7 +99,7 @@ export function ProjectPanel() {
                 Code sur GitHub ↗
               </a>
             )}
-            {!project.demoUrl && !project.githubUrl && <p className="project-muted">Démo et code bientôt disponibles.</p>}
+            {!project.demoUrl && !project.githubUrl && <p className="project-muted">Liens bientôt disponibles.</p>}
           </div>
         </div>
 

@@ -50,10 +50,11 @@ function framePose(id: ProjectId, camera: THREE.PerspectiveCamera): Pose {
   const wide = camera.aspect >= 1
 
   // Distance pour que l'œuvre (et son cadre) tienne dans la zone laissée libre par la fiche.
-  const margin = 0.22
+  // Marge autour de l'objet, proportionnelle à sa taille (petit écran = caméra proche).
+  const margin = 0.06 + Math.max(w, h) * 0.14
   const fitWidth = (w / 2 + margin) / (tanH * (wide ? 0.42 : 0.85))
   const fitHeight = (h / 2 + margin) / (tanV * (wide ? 0.8 : 0.4))
-  const distance = Math.max(fitWidth, fitHeight, 0.7)
+  const distance = Math.max(fitWidth, fitHeight, 0.42)
 
   const right = normal.clone().negate().cross(UP).normalize()
 

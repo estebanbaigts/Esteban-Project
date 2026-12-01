@@ -1,4 +1,4 @@
-import type { ProjectId } from '@/config/projects'
+import type { FrameProjectId } from '@/config/projects'
 import { palette } from '@/theme/palette'
 import { createRng } from '@/utils/random'
 import { addGrain, displayFont, paintTexture, uiFont, verticalGradient, type Draw } from './canvas'
@@ -354,7 +354,7 @@ const drawNexus: Draw = (ctx, w, h) => {
 }
 
 /** Affiches des projets du mur ouest (Ilan Varo a son propre collage photo). */
-const PROJECT_DRAWERS: Record<Exclude<ProjectId, 'ilanvaro'>, Draw> = {
+const PROJECT_DRAWERS: Record<Exclude<FrameProjectId, 'ilanvaro'>, Draw> = {
   summit: drawSummit,
   automata: drawAutomata,
   void: drawVoid,
@@ -363,7 +363,7 @@ const PROJECT_DRAWERS: Record<Exclude<ProjectId, 'ilanvaro'>, Draw> = {
 }
 
 /** Texture d'un projet, à la résolution adaptée à la taille du cadre. */
-export function projectArtTexture(id: ProjectId, size: [number, number]) {
+export function projectArtTexture(id: FrameProjectId, size: [number, number]) {
   if (id === 'ilanvaro') return photoCollageTexture(size)
   return paintTexture(`project-${id}`, Math.round(size[0] * PX_PER_METER), Math.round(size[1] * PX_PER_METER), PROJECT_DRAWERS[id])
 }

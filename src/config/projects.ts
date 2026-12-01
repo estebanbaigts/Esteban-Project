@@ -2,8 +2,9 @@
  * Projets du portfolio — visuels ET contenu des fiches.
  *
  * Pour ajouter / modifier un projet, tout se passe ici :
- *  - `wall` indique où est accroché son cadre (mur des projets ou espace
- *    photographie) ; `size` et `wallPosition` le placent ;
+ *  - `wall` indique où il se trouve : cadre du mur des projets, cadre de
+ *    l'espace photographie, ou appareil de l'espace software ; `size` est la
+ *    taille de la surface présentée (œuvre ou écran) ;
  *  - `description`, `technologies`, `demoUrl`, `githubUrl` remplissent la
  *    fiche qui s'ouvre quand on interagit avec le cadre (touche E) ;
  *  - `accent` colore la fiche aux couleurs de l'affiche.
@@ -11,7 +12,10 @@
  * Contenus tirés des README et des dépendances de chaque dépôt GitHub.
  */
 
-export type ProjectId = 'summit' | 'automata' | 'void' | 'orbital' | 'nexus' | 'ilanvaro'
+export type ProjectId = 'summit' | 'automata' | 'void' | 'orbital' | 'nexus' | 'ilanvaro' | 'yumi' | 'poterne' | 'luxmeter'
+
+/** Projets présentés dans un cadre (mur des projets + espace photographie). */
+export type FrameProjectId = Exclude<ProjectId, 'yumi' | 'poterne' | 'luxmeter'>
 
 export interface Project {
   id: ProjectId
@@ -19,8 +23,10 @@ export interface Project {
   tagline: string
   /** Taille de l'œuvre (hors cadre) en mètres : [largeur, hauteur]. */
   size: [number, number]
-  /** Mur où le cadre est accroché. */
-  wall: 'projects' | 'photo'
+  /** Emplacement : mur des projets, espace photographie ou espace software. */
+  wall: 'projects' | 'photo' | 'software'
+  /** Type de projet affiché dans la fiche (« Site web », « App macOS & iOS »…). */
+  platform: string
   /**
    * Position du centre du cadre sur le mur des projets (mur ouest) :
    * [z le long du mur, y hauteur]. Le cadre de l'espace photo est placé
@@ -32,6 +38,8 @@ export interface Project {
   description: string
   technologies: string[]
   demoUrl?: string
+  /** Libellé du bouton de démo (défaut : « Voir la démo »). */
+  demoLabel?: string
   githubUrl?: string
   /** Contenu pas encore définitif : affiche un badge « Contenu provisoire ». */
   draft?: boolean
@@ -46,6 +54,7 @@ export const PROJECTS: Project[] = [
     title: 'SUMMIT',
     tagline: 'The World Above',
     wall: 'projects',
+    platform: 'Site web 3D',
     size: [1.34, 0.95],
     wallPosition: [0.35, 1.68],
     accent: '#d9703a',
@@ -60,6 +69,7 @@ export const PROJECTS: Project[] = [
     title: 'AUTOMATA',
     tagline: 'Machine futuriste interactive',
     wall: 'projects',
+    platform: 'Site web 3D',
     size: [0.6, 0.84],
     wallPosition: [-0.88, 1.9],
     accent: '#c8612c',
@@ -74,6 +84,7 @@ export const PROJECTS: Project[] = [
     title: 'VOID',
     tagline: 'Creative coding studio',
     wall: 'projects',
+    platform: 'Site web 3D',
     size: [0.56, 0.56],
     wallPosition: [-0.88, 1.02],
     accent: '#7b5ea7',
@@ -88,6 +99,7 @@ export const PROJECTS: Project[] = [
     title: 'ORBITAL',
     tagline: 'Sound Beyond Limits',
     wall: 'projects',
+    platform: 'Site web 3D',
     size: [0.58, 0.8],
     wallPosition: [1.62, 1.9],
     accent: '#c4642a',
@@ -102,6 +114,7 @@ export const PROJECTS: Project[] = [
     title: 'NEXUS',
     tagline: 'The Digital Universe',
     wall: 'projects',
+    platform: 'Site web 3D',
     size: [0.74, 0.5],
     wallPosition: [1.7, 1.06],
     accent: '#4b8559',
@@ -116,6 +129,7 @@ export const PROJECTS: Project[] = [
     title: 'ILAN VARO',
     tagline: 'Photographe',
     wall: 'photo',
+    platform: 'Site web 3D',
     size: [1.3, 0.82],
     accent: '#c8693f',
     description:
@@ -123,6 +137,47 @@ export const PROJECTS: Project[] = [
     technologies: ['Three.js', 'JavaScript (modules ES)', 'Canvas 2D', 'GLSL'],
     demoUrl: `${PAGES}/Ilan-Varo-Photographe/`,
     githubUrl: `${GITHUB}/Ilan-Varo-Photographe`,
+  },
+  {
+    id: 'yumi',
+    title: 'YUMI',
+    tagline: 'L’IA de ton encoche qui demande avant d’agir',
+    wall: 'software',
+    platform: 'App macOS & iOS',
+    size: [0.3, 0.225],
+    accent: '#c4642a',
+    description:
+      'Un petit assistant qui vit dans l’encoche du Mac. On lui demande en langage naturel d’ajouter un rappel, un événement ou une tâche Notion : Yumi montre exactement ce qui va changer, attend ton clic, puis vérifie que c’est vraiment fait. Il suit aussi tes sessions Claude Code en direct, et vit sur iPhone avec widgets et Live Activities.',
+    technologies: ['Swift 6', 'SwiftUI', 'AppKit', 'EventKit', 'WidgetKit', 'ActivityKit', 'Apple Intelligence', 'Claude Code', 'Ollama'],
+    demoUrl: `${PAGES}/Yumi/`,
+    demoLabel: 'Voir le site',
+    githubUrl: `${GITHUB}/Yumi`,
+  },
+  {
+    id: 'poterne',
+    title: 'POTERNE',
+    tagline: 'Tes données restent chez toi',
+    wall: 'software',
+    platform: 'Extension Chrome',
+    size: [0.38, 0.285],
+    accent: '#4b8559',
+    description:
+      'Une extension Chrome open source qui remplace, directement sur ton appareil, les données sensibles qu’elle reconnaît (e-mail, IBAN, numéros…) par des étiquettes avant l’envoi à ChatGPT, Claude ou Gemini, puis les remet en clair dans la réponse. Le moteur tourne sans réseau ; un site vitrine en Three.js présente le projet.',
+    technologies: ['TypeScript', 'Chrome Manifest V3', 'Three.js', 'Vite', 'Vitest', 'Playwright'],
+    githubUrl: `${GITHUB}/Poterne`,
+  },
+  {
+    id: 'luxmeter',
+    title: 'LUXMETER',
+    tagline: 'Mesurer la lumière avec une webcam',
+    wall: 'software',
+    platform: 'Script Python',
+    size: [0.068, 0.136],
+    accent: '#9a7a1c',
+    description:
+      'Un luxmètre qui mesure en temps réel la luminosité ambiante avec la webcam de l’ordinateur : luminosité moyenne de l’image, qualité de la caméra sur 100 et enregistrement vidéo avec ces mesures incrustées. Né pendant mon stage chez OMIND neurotechnology, sur un projet d’eye tracking où lumière et caméra comptent beaucoup.',
+    technologies: ['Python', 'OpenCV'],
+    githubUrl: `${GITHUB}/Luxmeter`,
   },
 ]
 

@@ -199,7 +199,11 @@ Chaque affiche reprend le sujet du vrai site (liens dans `src/config/projects.ts
 | NEXUS      | projets      | paysage    | univers de planètes reliées par une trajectoire de caméra | bleu nuit, vert, rose |
 | ILAN VARO  | photographie | paysage XL | collage de cinq tirages                                   | tons chauds           |
 
-Les six cadres sont interactifs : viser + E → la caméra s'approche, le cadre
+Les projets software sont présentés par les appareils de l'espace software :
+**Yumi** (tablette), **Poterne** (moniteur + maquette de poterne), **Luxmeter**
+(smartphone + luxmètre jaune), avec des écrans fidèles à chaque logiciel.
+
+Les neuf projets sont interactifs : viser + E → la caméra s'approche, l'objet
 s'agrandit et la fiche du projet s'ouvre.
 
 ## 7. Éclairage — « golden hour »

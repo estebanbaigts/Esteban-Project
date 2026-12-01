@@ -37,11 +37,18 @@ Puis ouvrir l'URL affichée (par défaut http://localhost:5173).
 La sensibilité de la souris se règle sur l'écran d'accueil / de pause
 (mémorisée dans le navigateur).
 
-### Le mur des projets
+### Les projets
 
-Viser un cadre (il s'avance légèrement) puis **E** : la caméra glisse jusqu'à
-lui, le cadre s'agrandit et la fiche du projet s'ouvre (description,
-technologies, liens Démo / GitHub).
+Neuf projets sont exposés dans la chambre :
+
+- **mur des projets** (cadres) : SUMMIT, AUTOMATA, VOID, ORBITAL, NEXUS ;
+- **espace photographie** (au-dessus du lit) : Ilan Varo Photographe ;
+- **espace software** (appareils sur la console) : Yumi (app macOS & iOS),
+  Poterne (extension Chrome), Luxmeter (script Python).
+
+Viser un cadre ou un appareil (il s'avance légèrement) puis **E** : la caméra
+glisse jusqu'à lui, il s'agrandit et la fiche du projet s'ouvre (type de
+projet, description, technologies, liens Démo / GitHub).
 
 | Touche              | Action                         |
 | ------------------- | ------------------------------ |
@@ -130,7 +137,7 @@ src/
 │   ├── environment/     # Soleil, faisceau, paysage japonais, post-process, performance
 │   ├── room/            # Architecture : murs percés, fenêtre, porte, radiateur
 │   ├── props/           # Objets : plantes, livres, lampes, cadres, Gaïa, radio, passions…
-│   ├── projects/        # Cadres interactifs + chorégraphie de caméra (GSAP)
+│   ├── projects/        # Cadres et appareils interactifs + chorégraphie de caméra (GSAP)
 │   └── zones/           # Bureau, mur des projets, coin nuit, software, détente, affiches
 ├── audio/           # Son : pas, radio générative spatialisée, stations
 ├── ui/              # Accueil / pause (GSAP), HUD, fiche projet, lecteur Spotify

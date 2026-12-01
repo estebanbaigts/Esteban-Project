@@ -1,6 +1,6 @@
 import { RoundedBox } from '@react-three/drei'
 import { useMemo } from 'react'
-import { PROJECTS } from '@/config/projects'
+import { PROJECTS, type FrameProjectId } from '@/config/projects'
 import { LAYOUT, ROOM } from '@/config/room'
 import { materials } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
@@ -31,7 +31,7 @@ const FRAME_MATERIAL = {
 function ProjectFrames() {
   const M = materials()
   const frames = useMemo(
-    () => PROJECTS.filter((p) => p.wall === 'projects').map((p) => ({ project: p, texture: projectArtTexture(p.id, p.size) })),
+    () => PROJECTS.filter((p) => p.wall === 'projects').map((p) => ({ project: p, texture: projectArtTexture(p.id as FrameProjectId, p.size) })),
     [],
   )
 
@@ -43,7 +43,7 @@ function ProjectFrames() {
           key={project.id}
           project={project}
           texture={texture}
-          frameMaterial={M[FRAME_MATERIAL[project.id]]}
+          frameMaterial={M[FRAME_MATERIAL[project.id as FrameProjectId]]}
           // wallPosition[0] est un z monde ; dans ce repère tourné, x local = -z monde.
           position={[-project.wallPosition![0], project.wallPosition![1], 0]}
         />

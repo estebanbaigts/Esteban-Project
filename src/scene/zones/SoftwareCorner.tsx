@@ -1,6 +1,7 @@
 import { RoundedBox } from '@react-three/drei'
 import { useMemo } from 'react'
 import * as THREE from 'three'
+import { projectById } from '@/config/projects'
 import { BOUNDS, LAYOUT, type Vec3 } from '@/config/room'
 import { materials, screenMaterial } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
@@ -8,15 +9,18 @@ import { neonSignTexture, typePosterTexture } from '@/textures/artworks'
 import { luxmeterScreenTexture, poterneScreenTexture, yumiScreenTexture } from '@/textures/screens'
 import { Poster } from '../props/Frame'
 import { Wakeboard } from '../props/Passions'
+import { ProjectHotspot } from '../projects/ProjectHotspot'
 import { Succulent } from '../props/Plants'
 
 /**
  * Espace software (angle sud-ouest) : une console en bois présentant les
  * trois logiciels d'Esteban comme des objets physiques.
  *
- *  - Yumi      → tablette sur pupitre
- *  - Poterne   → petit écran + maquette de poterne (porte de château)
- *  - Luxmeter  → smartphone sur dock + luxmètre jaune
+ *  - Yumi      → tablette sur pupitre (app macOS & iOS)
+ *  - Poterne   → petit écran + maquette de poterne (extension Chrome)
+ *  - Luxmeter  → smartphone sur dock + luxmètre jaune (script Python)
+ *
+ * Chaque appareil est un ProjectHotspot : viser + E ouvre la fiche du projet.
  *
  * Repère local : rotation de 180° → x le long du mur, z vers la pièce.
  */
@@ -25,16 +29,18 @@ const CONSOLE = { length: 1.55, depth: 0.48, height: 0.78 }
 const TOP = CONSOLE.height
 
 /** Appareil à écran générique (tablette, moniteur, téléphone). */
-function Device({ position, rotation = [0, 0, 0], size: [w, h], texture, bezel = 0.014, body = 'plasticDark' }: {
+function Device({ position, rotation = [0, 0, 0], size: [w, h], texture, bezel = 0.014, body = 'plasticDark', glow = 1.1 }: {
   position: Vec3
   rotation?: Vec3
   size: [number, number]
   texture: THREE.Texture
   bezel?: number
   body?: 'plasticDark' | 'plasticCream' | 'plasticNavy'
+  /** Luminosité de l'écran (les écrans clairs sont plus faibles pour ne pas saturer le bloom). */
+  glow?: number
 }) {
   const M = materials()
-  const screen = useMemo(() => screenMaterial(texture, 1.1), [texture])
+  const screen = useMemo(() => screenMaterial(texture, glow), [texture, glow])
   return (
     <group position={position} rotation={rotation}>
       <RoundedBox args={[w + bezel * 2, h + bezel * 2, 0.014]} radius={Math.min(0.012, bezel)} material={M[body]} castShadow />
@@ -188,7 +194,9 @@ export function SoftwareCorner() {
           <mesh position={[0, 0.02, -0.04]} rotation={[-0.4, 0, 0]} material={M.woodDark}>
             <boxGeometry args={[0.2, 0.04, 0.12]} />
           </mesh>
-          <Device position={[0, 0.13, -0.03]} rotation={[-0.32, 0.25, 0]} size={[0.3, 0.225]} texture={textures.yumi} body="plasticCream" bezel={0.016} />
+          <ProjectHotspot project={projectById('yumi')} position={[0, 0.13, -0.03]} rotation={[-0.32, 0.25, 0]}>
+            <Device position={[0, 0, 0]} size={[0.3, 0.225]} texture={textures.yumi} body="plasticCream" bezel={0.016} glow={0.6} />
+          </ProjectHotspot>
         </group>
 
         {/* --- Poterne : petit moniteur + maquette --- */}
@@ -197,7 +205,9 @@ export function SoftwareCorner() {
             <boxGeometry args={[0.04, 0.14, 0.03]} />
           </mesh>
           <RoundedBox args={[0.18, 0.012, 0.12]} radius={0.004} position={[0, 0.006, 0]} material={M.plasticDark} />
-          <Device position={[0, 0.27, 0]} size={[0.38, 0.285]} texture={textures.poterne} />
+          <ProjectHotspot project={projectById('poterne')} position={[0, 0.27, 0]}>
+            <Device position={[0, 0, 0]} size={[0.38, 0.285]} texture={textures.poterne} />
+          </ProjectHotspot>
           <PosternModel position={[0.0, 0, 0.17]} />
         </group>
 
@@ -206,7 +216,9 @@ export function SoftwareCorner() {
           <mesh position={[0, 0.02, -0.02]} rotation={[-0.3, 0, 0]} material={M.plasticNavy}>
             <boxGeometry args={[0.1, 0.04, 0.08]} />
           </mesh>
-          <Device position={[0, 0.11, -0.03]} rotation={[-0.22, -0.3, 0]} size={[0.068, 0.136]} texture={textures.lux} bezel={0.006} />
+          <ProjectHotspot project={projectById('luxmeter')} position={[0, 0.11, -0.03]} rotation={[-0.22, -0.3, 0]}>
+            <Device position={[0, 0, 0]} size={[0.068, 0.136]} texture={textures.lux} bezel={0.006} />
+          </ProjectHotspot>
           <LuxmeterDevice position={[0.16, 0, 0.06]} rotationY={-0.4} />
         </group>
 

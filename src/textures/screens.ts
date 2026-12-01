@@ -120,7 +120,7 @@ export function viewportTexture() {
 /* Espace software                                                          */
 /* ------------------------------------------------------------------------ */
 
-/** Yumi : appli compagnon avec sa mascotte et une conversation. */
+/** Yumi : l'assistant demande avant d'agir, puis vérifie. */
 export function yumiScreenTexture() {
   return paintTexture('screen-yumi', 768, 576, (ctx, w, h) => {
     ctx.fillStyle = '#fff4e6'
@@ -136,9 +136,9 @@ export function yumiScreenTexture() {
 
     // Bulles de discussion.
     const bubbles: [string, boolean][] = [
-      ['Hello! Ready to create?', false],
-      ['Let’s build a cozy room', true],
-      ['Great idea! ✨', false],
+      ['Rappelle-moi le dentiste demain 10 h', true],
+      ['Ajouter ce rappel ? ✓ Valider', false],
+      ['C’est fait, je l’ai vérifié ✨', false],
     ]
     bubbles.forEach(([text, mine], i) => {
       ctx.font = uiFont(28)
@@ -189,99 +189,114 @@ export function drawYumiFace(ctx: CanvasRenderingContext2D, cx: number, cy: numb
   ctx.fill()
 }
 
-/** Poterne : tableau de bord d'accès (porte dérobée = poterne). */
+/**
+ * Poterne : un message vers un assistant IA dont les données sensibles ont
+ * été remplacées par des étiquettes avant l'envoi.
+ */
 export function poterneScreenTexture() {
   return paintTexture('screen-poterne', 768, 576, (ctx, w, h) => {
     ctx.fillStyle = '#17202b'
     ctx.fillRect(0, 0, w, h)
-    // Logo : arche de poterne.
+    // Logo : arche de poterne + nom.
     ctx.fillStyle = palette.green
     ctx.beginPath()
-    ctx.moveTo(40, 110)
-    ctx.lineTo(40, 60)
-    ctx.arc(75, 60, 35, Math.PI, 0)
-    ctx.lineTo(110, 110)
+    ctx.moveTo(40, 100)
+    ctx.lineTo(40, 58)
+    ctx.arc(70, 58, 30, Math.PI, 0)
+    ctx.lineTo(100, 100)
     ctx.closePath()
     ctx.fill()
     ctx.fillStyle = '#17202b'
     ctx.beginPath()
-    ctx.moveTo(62, 110)
-    ctx.lineTo(62, 70)
-    ctx.arc(75, 70, 13, Math.PI, 0)
-    ctx.lineTo(88, 110)
+    ctx.moveTo(59, 100)
+    ctx.lineTo(59, 68)
+    ctx.arc(70, 68, 11, Math.PI, 0)
+    ctx.lineTo(81, 100)
     ctx.fill()
     ctx.fillStyle = '#e8f2ea'
-    ctx.font = displayFont(52)
-    ctx.fillText('Poterne', 132, 100)
+    ctx.font = displayFont(48)
+    ctx.fillText('Poterne', 120, 92)
+    ctx.fillStyle = '#6f8597'
+    ctx.font = uiFont(20)
+    ctx.fillText('protégé avant l’envoi', 122, 122)
 
-    // Liste d'accès avec statuts.
-    const rows: [string, string][] = [['api.gateway', palette.green], ['auth.service', palette.green], ['legacy.vault', palette.mustard], ['admin.panel', palette.red]]
-    rows.forEach(([name, status], i) => {
-      const y = 170 + i * 88
-      ctx.fillStyle = '#212d3b'
-      roundRect(ctx, 40, y, w - 80, 66, 14)
-      ctx.fill()
-      ctx.fillStyle = status
-      ctx.beginPath()
-      ctx.arc(80, y + 33, 12, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.fillStyle = '#d3e1d6'
-      ctx.font = uiFont(30)
-      ctx.fillText(name, 110, y + 43)
-      ctx.fillStyle = '#6f8597'
-      ctx.font = uiFont(22)
-      ctx.textAlign = 'right'
-      ctx.fillText(status === palette.green ? 'open' : status === palette.red ? 'locked' : 'review', w - 64, y + 42)
-      ctx.textAlign = 'left'
-    })
+    // Message saisi, avec étiquettes à la place des données.
+    ctx.fillStyle = '#212d3b'
+    roundRect(ctx, 36, 160, w - 72, 210, 18)
+    ctx.fill()
+    const line = (y: number, parts: [string, boolean][]) => {
+      let x = 60
+      ctx.font = uiFont(27)
+      parts.forEach(([text, tag]) => {
+        const tw = ctx.measureText(text).width
+        if (tag) {
+          ctx.fillStyle = 'rgba(95, 158, 110, 0.3)'
+          roundRect(ctx, x - 6, y - 26, tw + 12, 36, 8)
+          ctx.fill()
+          ctx.fillStyle = '#9fe0b0'
+        } else ctx.fillStyle = '#d3e1d6'
+        ctx.fillText(text, x, y)
+        x += tw + (tag ? 14 : 8)
+      })
+    }
+    line(212, [['Écris à', false], ['[EMAIL_1]', true]])
+    line(262, [['et rembourse', false], ['[IBAN_1]', true]])
+    line(312, [['de la part de', false], ['[NOM_1]', true]])
+
+    // Statut : rien n'est sorti en clair.
+    ctx.fillStyle = palette.green
+    ctx.beginPath()
+    ctx.arc(64, 430, 12, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#d3e1d6'
+    ctx.font = uiFont(26)
+    ctx.fillText('3 données masquées sur l’appareil', 90, 439)
+    ctx.fillStyle = '#6f8597'
+    ctx.font = uiFont(22)
+    ctx.fillText('remises en clair dans la réponse', 90, 480)
   })
 }
 
-/** Luxmeter : jauge de mesure de la lumière sur smartphone. */
+/** Luxmeter : image de webcam avec luminosité moyenne, qualité caméra et FPS incrustés. */
 export function luxmeterScreenTexture() {
   return paintTexture('screen-luxmeter', 360, 720, (ctx, w, h) => {
-    ctx.fillStyle = verticalGradient(ctx, 0, h, [[0, '#2b2238'], [1, '#141019']])
+    // « Image de webcam » floue et chaude.
+    ctx.fillStyle = verticalGradient(ctx, 0, h, [[0, '#6b5a4a'], [0.5, '#c79a6a'], [1, '#3d3027']])
     ctx.fillRect(0, 0, w, h)
+    const glow = ctx.createRadialGradient(w * 0.65, h * 0.3, 10, w * 0.65, h * 0.3, 200)
+    glow.addColorStop(0, 'rgba(255, 236, 190, 0.9)')
+    glow.addColorStop(1, 'rgba(255, 236, 190, 0)')
+    ctx.fillStyle = glow
+    ctx.fillRect(0, 0, w, h)
+    // Silhouette (sujet devant la caméra).
+    ctx.fillStyle = 'rgba(40, 30, 25, 0.75)'
+    ctx.beginPath()
+    ctx.arc(w / 2, h * 0.55, 62, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.ellipse(w / 2, h * 0.95, 140, 120, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Mesures incrustées, comme dans le script OpenCV.
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)'
+    roundRect(ctx, 18, 18, w - 36, 190, 16)
+    ctx.fill()
+    ctx.font = uiFont(24, 700)
     ctx.fillStyle = palette.mustard
-    ctx.font = displayFont(40)
-    ctx.textAlign = 'center'
-    ctx.fillText('Luxmeter', w / 2, 80)
-
-    // Jauge en arc.
-    const cx = w / 2
-    const cy = 330
-    ctx.lineCap = 'round'
-    ctx.lineWidth = 22
-    ctx.strokeStyle = '#3c3150'
+    ctx.fillText('Luminosité : 142', 36, 62)
+    ctx.fillStyle = '#7fe08a'
+    ctx.fillText('Qualité caméra : 92 %', 36, 110)
+    ctx.fillStyle = '#ffffff'
+    ctx.fillText('FPS : 30', 36, 158)
+    // Pastille d'enregistrement.
+    ctx.fillStyle = palette.red
     ctx.beginPath()
-    ctx.arc(cx, cy, 120, Math.PI * 0.8, Math.PI * 2.2)
-    ctx.stroke()
-    const g = ctx.createLinearGradient(cx - 120, 0, cx + 120, 0)
-    g.addColorStop(0, palette.orange)
-    g.addColorStop(1, palette.mustard)
-    ctx.strokeStyle = g
-    ctx.beginPath()
-    ctx.arc(cx, cy, 120, Math.PI * 0.8, Math.PI * 1.75)
-    ctx.stroke()
-
-    ctx.fillStyle = '#fff6dc'
-    ctx.font = displayFont(84)
-    ctx.fillText('742', cx, cy + 20)
-    ctx.font = uiFont(26)
-    ctx.fillStyle = '#b8a9cc'
-    ctx.fillText('LUX · golden hour', cx, cy + 66)
-
-    // Mini graphe historique.
-    ctx.strokeStyle = palette.mustard
-    ctx.lineWidth = 4
-    ctx.beginPath()
-    for (let i = 0; i <= 12; i++) {
-      const x = 40 + i * ((w - 80) / 12)
-      const y = 600 - Math.sin(i * 0.6) * 40 - i * 4
-      if (i === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
-    }
-    ctx.stroke()
+    ctx.arc(w - 46, h - 46, 14, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#fff'
+    ctx.font = uiFont(20, 700)
+    ctx.textAlign = 'right'
+    ctx.fillText('REC', w - 70, h - 39)
     ctx.textAlign = 'left'
   })
 }
