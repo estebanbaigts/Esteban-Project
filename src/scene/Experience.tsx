@@ -13,7 +13,7 @@ import { Lighting } from './environment/Lighting'
 import { PerformanceSetup } from './environment/Performance'
 import { PostFX } from './environment/PostFX'
 import { SunBeam } from './environment/SunBeam'
-import { WindowView } from './environment/WindowView'
+import { Exterior } from './environment/Exterior'
 import { Room } from './Room'
 
 /**
@@ -40,7 +40,7 @@ export function Experience() {
       shadows={{ type: THREE.PCFShadowMap }}
       dpr={degraded ? 1 : [1, 1.5]}
       gl={{ antialias: false, powerPreference: 'high-performance' }}
-      camera={{ fov: 68, near: 0.05, far: 60 }}
+      camera={{ fov: 68, near: 0.05, far: 300 }}
     >
       <color attach="background" args={['#1b130f']} />
       <PerformanceMonitor
@@ -52,7 +52,7 @@ export function Experience() {
       />
 
       <Lighting />
-      <WindowView />
+      <Exterior />
       <SunBeam />
 
       <Suspense fallback={null}>
