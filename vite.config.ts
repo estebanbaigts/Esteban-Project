@@ -4,6 +4,9 @@ import { fileURLToPath, URL } from 'node:url'
 
 // Configuration Vite : React + alias "@" vers /src pour des imports lisibles.
 export default defineConfig({
+  // Chemins relatifs : le build fonctionne à la racine d'un domaine comme
+  // dans un sous-dossier (GitHub Pages sert le site sous /Esteban-Project/).
+  base: './',
   plugins: [react()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

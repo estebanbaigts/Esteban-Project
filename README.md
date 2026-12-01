@@ -23,6 +23,22 @@ Puis ouvrir l'URL affichée (par défaut http://localhost:5173).
 | `npm run preview`   | sert le build de production            |
 | `npm run typecheck` | vérification TypeScript seule          |
 
+## Mise en ligne
+
+Le site est publié sur **GitHub Pages** :
+https://estebanbaigts.github.io/Esteban-Project/
+
+Chaque push sur `main` le redéploie automatiquement
+(`.github/workflows/deploy.yml` : `npm ci` → `npm run build` → publication de
+`dist/`). On peut aussi relancer un déploiement depuis l'onglet **Actions**
+(« Deploy to GitHub Pages » → *Run workflow*).
+
+Prérequis, une seule fois, dans les réglages du dépôt :
+
+1. le dépôt doit être **public** (GitHub Pages sur un dépôt privé demande un
+   compte payant) ;
+2. **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+
 ## Commandes en jeu
 
 | Touche                   | Action                 |
