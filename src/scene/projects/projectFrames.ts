@@ -1,5 +1,6 @@
 import type * as THREE from 'three'
 import type { ProjectId } from '@/config/projects'
+import { releaseControls } from '@/input/device'
 import { gameStore } from '@/state/gameStore'
 
 /**
@@ -12,7 +13,7 @@ export const projectFrames = new Map<ProjectId, THREE.Object3D>()
 /** Ouvre la fiche d'un projet : la souris est libérée pour cliquer dans la fiche. */
 export function openProject(id: ProjectId) {
   gameStore.set({ viewingProject: id, cameraLocked: true, focused: null })
-  document.exitPointerLock()
+  releaseControls()
 }
 
 export function closeProject() {

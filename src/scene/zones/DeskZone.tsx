@@ -6,8 +6,9 @@ import { materials, screenMaterial } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
 import { codeEditorTexture, racingGameTexture, viewportTexture } from '@/textures/screens'
 import { palette } from '@/theme/palette'
-import { BookRow, BookStack } from '../props/Books'
+import { BookRow } from '../props/Books'
 import { Mug } from '../props/Decor'
+import { CvClipboard } from '../props/InfoObjects'
 import { AstronautFigurine, RobotFigurine, RubberDuck, YumiFigurine } from '../props/Figurines'
 import { Daruma } from '../props/Passions'
 import { DeskLamp } from '../props/Lamps'
@@ -312,7 +313,7 @@ export function DeskZone() {
         <DeskLamp position={[-0.95, TOP, -0.25]} rotationY={-0.5} />
         <Mug position={[-0.42, TOP, 0.2]} rotationY={0.6} />
         <Succulent position={[-1.0, TOP, 0.2]} />
-        <BookStack position={[-0.72, TOP, 0.22]} rotationY={0.25} count={2} seed={9} />
+        <CvClipboard position={[-0.72, TOP, 0.2]} rotationY={0.3} />
         <RubberDuck position={[0.6, TOP, 0.24]} rotationY={-2.2} scale={0.9} />
         <YumiFigurine position={[0.78, TOP, 0.2]} rotationY={-0.5} scale={1.3} />
 

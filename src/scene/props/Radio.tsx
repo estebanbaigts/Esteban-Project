@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import type { Vec3 } from '@/config/room'
 import { radio } from '@/audio/radio'
+import { releaseControls } from '@/input/device'
 import { Interactable } from '@/interaction/Interactable'
 import { materials } from '@/materials/library'
 import { gameStore } from '@/state/gameStore'
@@ -112,7 +113,7 @@ export function Radio({ position, rotationY = 0 }: { position?: Vec3; rotationY?
     radio.stop()
     gameStore.set({ radioOpen: true })
     // Libère la souris pour pouvoir cliquer dans le lecteur.
-    document.exitPointerLock()
+    releaseControls()
   }
 
   const actions = [

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PLAYLIST } from '@/config/music'
+import { IS_TOUCH } from '@/input/device'
 import { gameStore } from '@/state/gameStore'
 
 /**
@@ -122,7 +123,7 @@ export function RadioPanel() {
           )}
           <button className="radio-button lock-trigger">Retour dans la chambre</button>
         </div>
-        <p className="radio-hint">Échap pour fermer · la musique continue pendant la visite</p>
+        <p className="radio-hint">{IS_TOUCH ? 'La musique continue pendant la visite' : 'Échap pour fermer · la musique continue pendant la visite'}</p>
       </div>
     </div>
   )

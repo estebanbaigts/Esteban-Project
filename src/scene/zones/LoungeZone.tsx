@@ -9,9 +9,9 @@ import { BookRow, BookStack } from '../props/Books'
 import { GameController, Globe, Mug, WallSkateboard } from '../props/Decor'
 import { AstronautFigurine, RubberDuck } from '../props/Figurines'
 import { Poster } from '../props/Frame'
-import { Elephant, ManekiNeko, PizzaBox, RacingHelmet, Snowboard, SushiBoard, Surfboard, TukTuk } from '../props/Passions'
+import { Croissant, Elephant, ManekiNeko, PizzaBox, RacingHelmet, Snowboard, SushiBoard, Surfboard, TukTuk } from '../props/Passions'
 import { FloorLamp, PaperLantern } from '../props/Lamps'
-import { Cactus, FiddleLeafFig, HangingPlanter, Monstera, SnakePlant, Succulent, TrailingPothos } from '../props/Plants'
+import { Cactus, FiddleLeafFig, HangingPlanter, Monstera, SnakePlant, TrailingPothos } from '../props/Plants'
 
 /**
  * Espace détente au centre et au sud de la pièce : tapis rond, pouf poire,
@@ -95,7 +95,7 @@ function CoffeeTable() {
         <GameController position={[0.1, 0, 0.08]} rotationY={0.5} />
         <Mug position={[-0.16, 0, 0.12]} color="ceramicGreen" />
         <SushiBoard position={[-0.02, 0, -0.16]} rotationY={-0.3} />
-        <Succulent position={[0.22, 0, -0.1]} scale={0.85} />
+        <Croissant position={[0.2, 0, -0.08]} rotationY={0.4} />
       </group>
     </Prop>
   )

@@ -183,31 +183,6 @@ export function VintageCamera({ position, rotationY = 0, scale = 1 }: DecorProps
   )
 }
 
-/** Réveil rond à deux cloches. */
-export function AlarmClock({ position, rotationY = 0 }: DecorProps) {
-  const M = materials()
-  return (
-    <group position={position} rotation={[0, rotationY, 0]}>
-      <mesh position={[0, 0.055, 0]} rotation={[Math.PI / 2, 0, 0]} material={M.plasticRed} castShadow>
-        <cylinderGeometry args={[0.045, 0.045, 0.035, 24]} />
-      </mesh>
-      <mesh position={[0, 0.055, 0.0185]} material={M.paintWhite}>
-        <circleGeometry args={[0.036, 24]} />
-      </mesh>
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 0.028, 0.1, 0]} material={M.brass}>
-          <sphereGeometry args={[0.014, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        </mesh>
-      ))}
-      {[-1, 1].map((s) => (
-        <mesh key={`f${s}`} position={[s * 0.025, 0.008, 0]} material={M.brass}>
-          <sphereGeometry args={[0.008, 8, 8]} />
-        </mesh>
-      ))}
-    </group>
-  )
-}
-
 /** Lampe à lave : bulles de cire qui montent et descendent lentement. */
 export function LavaLamp({ position, rotationY = 0 }: DecorProps) {
   const M = materials()

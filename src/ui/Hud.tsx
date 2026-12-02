@@ -1,4 +1,6 @@
 import { STATIONS } from '@/audio/stations'
+import { IS_TOUCH } from '@/input/device'
+import { interactables } from '@/interaction/registry'
 import { gameStore } from '@/state/gameStore'
 
 /**
@@ -17,17 +19,27 @@ export function Hud({ visible }: { visible: boolean }) {
   return (
     <div className={`hud ${visible ? 'is-visible' : ''}`} aria-hidden={!visible}>
       <div className={`hud-crosshair ${focused ? 'is-active' : ''}`} />
-      {focused && (
-        <div className="hud-prompt">
-          {focused.actions.map(({ keyLabel, label }) => (
-            <span key={keyLabel}>
-              <kbd>{keyLabel}</kbd> {label}
-            </span>
-          ))}
-        </div>
-      )}
+      {focused &&
+        (IS_TOUCH ? (
+          // Mobile : chaque action devient un bouton à toucher.
+          <div className="hud-prompt is-touch">
+            {focused.actions.map(({ keyLabel, label }) => (
+              <button key={keyLabel} onClick={() => interactables.get(focused.id)?.actions.find((a) => a.keyLabel === keyLabel)?.run()}>
+                {label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="hud-prompt">
+            {focused.actions.map(({ keyLabel, label }) => (
+              <span key={keyLabel}>
+                <kbd>{keyLabel}</kbd> {label}
+              </span>
+            ))}
+          </div>
+        ))}
       {playing && <p className="hud-music">♪ {stationLabel}</p>}
-      <p className="hud-hint">ZQSD · Souris · E interagir · Maj courir · M son {soundOn ? 'activé' : 'coupé'} · Échap pause</p>
+      {!IS_TOUCH && <p className="hud-hint">ZQSD · Souris · E interagir · Maj courir · M son {soundOn ? 'activé' : 'coupé'} · Échap pause</p>}
     </div>
   )
 }

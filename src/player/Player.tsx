@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import { playFootstep } from '@/audio/sound'
 import { FLAGS } from '@/config/flags'
 import { LAYOUT, PLAYER } from '@/config/room'
+import { touchInput } from '@/input/touchInput'
 import { gameStore } from '@/state/gameStore'
 import { useKeyboard } from './useKeyboard'
 
@@ -93,6 +94,13 @@ export function Player({ enabled }: { enabled: boolean }) {
       if (isActive('backward')) wish.sub(forward)
       if (isActive('right')) wish.add(right)
       if (isActive('left')) wish.sub(right)
+      // Joystick tactile : la norme du stick règle la vitesse (marche lente → normale).
+      const { x: jx, y: jy } = touchInput.move
+      const stick = Math.min(Math.hypot(jx, jy), 1)
+      if (stick > 0.05) {
+        wish.addScaledVector(forward, jy).addScaledVector(right, jx)
+        wish.normalize().multiplyScalar(PLAYER.walkSpeed * stick)
+      }
       if (wish.lengthSq() > 0) wish.normalize().multiplyScalar(isActive('run') ? PLAYER.runSpeed : PLAYER.walkSpeed)
     }
 

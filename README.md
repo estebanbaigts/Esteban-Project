@@ -53,6 +53,29 @@ Prérequis, une seule fois, dans les réglages du dépôt :
 La sensibilité de la souris se règle sur l'écran d'accueil / de pause
 (mémorisée dans le navigateur).
 
+### À propos & contact
+
+- **CV sur le bureau** (porte-documents) → fiche « À propos » : présentation,
+  disponibilité, expériences, formation, compétences, CV FR / EN à télécharger ;
+- **téléphone rétro sur la table de nuit** → fiche « Contact » : e-mail (avec
+  bouton copier), LinkedIn, GitHub, Elixyre.
+
+Tout le contenu se modifie dans **`src/config/profile.ts`** ; les CV sont dans
+`public/cv/`.
+
+### Sur mobile
+
+Le site détecte les écrans tactiles : **joystick** en bas à gauche pour se
+déplacer, **glisser le doigt** pour regarder, **toucher un objet** pour
+l'ouvrir (ou le gros bouton d'action en bas à droite), bouton **pause** en haut
+à gauche. Le rendu démarre directement en mode léger.
+
+### Guidage
+
+Au premier lancement, trois bulles guident le visiteur (se déplacer → ouvrir
+un projet → les autres objets). Le guidage ne s'affiche qu'une fois
+(mémorisé dans le navigateur) et peut être passé.
+
 ### Les projets
 
 Neuf projets sont exposés dans la chambre :
@@ -139,11 +162,12 @@ Rapier (`@react-three/rapier`) · postprocessing · GSAP.
 
 ```
 src/
-├── config/          # Données : dimensions, implantation, projets, options d'URL
+├── config/          # Données : dimensions, implantation, projets, profil, options d'URL
 ├── theme/           # Palette (source unique des couleurs)
 ├── textures/        # Textures peintes en Canvas 2D (parquet, posters, écrans, ciel…)
 ├── materials/       # Bibliothèque de matériaux partagés
-├── interaction/     # Objets interactifs (viser + E, R, F…)
+├── input/           # Détection tactile, joystick / regard au doigt
+├── interaction/     # Objets interactifs (viser + E, R, F… ou toucher)
 ├── state/           # Store partagé entre la scène 3D et l'interface
 ├── physics/         # Prop (meuble + colliders boîte), colliders des murs
 ├── player/          # Contrôleur à la première personne + clavier
@@ -156,7 +180,7 @@ src/
 │   ├── projects/        # Cadres et appareils interactifs + chorégraphie de caméra (GSAP)
 │   └── zones/           # Bureau, mur des projets, coin nuit, software, détente, affiches
 ├── audio/           # Son : pas, radio générative spatialisée, stations
-├── ui/              # Accueil / pause (GSAP), HUD, fiche projet, lecteur Spotify
+├── ui/              # Accueil / pause, HUD, fiches projet & profil, guidage, mobile
 └── hooks/
 ```
 

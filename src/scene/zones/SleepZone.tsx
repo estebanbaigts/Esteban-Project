@@ -6,10 +6,11 @@ import { materials, printMaterial } from '@/materials/library'
 import { Prop } from '@/physics/Prop'
 import { projectById } from '@/config/projects'
 import { POLAROID_SCENES, polaroidTexture, projectArtTexture } from '@/textures/artworks'
-import { AlarmClock, VintageCamera, WallClock } from '../props/Decor'
+import { VintageCamera, WallClock } from '../props/Decor'
+import { RotaryPhone } from '../props/InfoObjects'
 import { CatBowl, GaiaCat } from '../props/Cat'
 import { BedsideLamp } from '../props/Lamps'
-import { Croissant, HandheldConsole } from '../props/Passions'
+import { HandheldConsole } from '../props/Passions'
 import { SnakePlant } from '../props/Plants'
 import { ProjectFrame } from '../projects/ProjectFrame'
 
@@ -179,8 +180,8 @@ export function SleepZone() {
         {/* Table de nuit côté porte */}
         <Nightstand position={[nightstandOffset, 0, -BED.length / 2 + 0.22]}>
           <BedsideLamp position={[0.08, 0, -0.06]} emitLight={false} />
-          <AlarmClock position={[-0.12, 0, 0.06]} rotationY={0.3} />
-          <Croissant position={[-0.07, 0, 0.04]} rotationY={0.4} />
+          {/* Téléphone rétro : viser + E ouvre la fiche contact */}
+          <RotaryPhone position={[-0.1, 0, 0.04]} rotationY={0.35} />
         </Nightstand>
       </Prop>
 

@@ -1,6 +1,7 @@
 import gsap from 'gsap'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { PROJECTS, projectById, type ProjectId } from '@/config/projects'
+import { IS_TOUCH } from '@/input/device'
 import { closeProject } from '@/scene/projects/projectFrames'
 import { gameStore } from '@/state/gameStore'
 
@@ -114,7 +115,7 @@ export function ProjectPanel() {
           </div>
           <button className="project-back lock-trigger">Retour dans la chambre</button>
         </footer>
-        <p className="project-hint">← → pour changer de projet · Échap pour revenir</p>
+        {!IS_TOUCH && <p className="project-hint">← → pour changer de projet · Échap pour revenir</p>}
       </div>
     </aside>
   )

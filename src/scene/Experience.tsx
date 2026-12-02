@@ -5,6 +5,8 @@ import { Suspense, useState } from 'react'
 import * as THREE from 'three'
 import { AudioListenerSync } from '@/audio/AudioListenerSync'
 import { FLAGS } from '@/config/flags'
+import { IS_TOUCH } from '@/input/device'
+import { TouchLook } from '@/input/TouchLook'
 import { InteractionSystem } from '@/interaction/InteractionSystem'
 import { RoomColliders } from '@/physics/RoomColliders'
 import { Player } from '@/player/Player'
@@ -32,9 +34,10 @@ export function Experience() {
   // Qualité adaptative : si le framerate passe sous 50 FPS, on réduit la
   // résolution de rendu et on coupe l'occlusion ambiante ; on remonte dès que
   // la machine suit. Après plusieurs oscillations, on reste en mode léger.
-  const [degraded, setDegraded] = useState(FLAGS.quality === 'low')
+  // Sur mobile, on démarre directement en mode léger.
+  const [degraded, setDegraded] = useState(FLAGS.quality === 'low' || IS_TOUCH)
 
-  const handleLock = () => gameStore.set({ isPlaying: true, hasEntered: true, radioOpen: false, viewingProject: null })
+  const handleLock = () => gameStore.set({ isPlaying: true, hasEntered: true, radioOpen: false, viewingProject: null, infoPanel: null })
   const handleUnlock = () => gameStore.set({ isPlaying: false, focused: null })
 
   return (
@@ -71,7 +74,11 @@ export function Experience() {
       <AudioListenerSync />
       <ProjectViewer />
       {/* pointerSpeed : sensibilité de la souris, réglable depuis l'écran de pause */}
-      <PointerLockControls selector=".lock-trigger" pointerSpeed={sensitivity} onLock={handleLock} onUnlock={handleUnlock} />
+      {IS_TOUCH ? (
+        <TouchLook />
+      ) : (
+        <PointerLockControls selector=".lock-trigger" pointerSpeed={sensitivity} onLock={handleLock} onUnlock={handleUnlock} />
+      )}
       <PostFX quality={degraded ? 'low' : 'high'} />
       {FLAGS.debug && <Stats />}
       {FLAGS.debug && <DebugProbe />}

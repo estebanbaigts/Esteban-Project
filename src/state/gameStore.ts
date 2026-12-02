@@ -12,6 +12,7 @@ import { createStore } from './createStore'
  * - `radioPlaying`: la radio joue une de ses stations (musique générée) ;
  * - `spotifyPlaying`: le lecteur Spotify (panneau) joue ;
  * - `radioStation` / `radioBpm` : station en cours et son tempo (anime la radio) ;
+ * - `infoPanel`    : fiche « À propos » ou « Contact » ouverte ;
  * - `viewingProject`: projet dont la fiche est ouverte (caméra devant son cadre) ;
  * - `cameraLocked` : la caméra est animée par la visite d'un projet, le joueur
  *                    ne la pilote plus (aller ET retour) ;
@@ -43,6 +44,7 @@ export const gameStore = createStore({
   hasEntered: false,
   focused: null as FocusTarget | null,
   radioOpen: false,
+  infoPanel: null as 'about' | 'contact' | null,
   viewingProject: null as ProjectId | null,
   cameraLocked: false,
   radioPlaying: false,

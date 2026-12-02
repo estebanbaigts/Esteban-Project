@@ -648,3 +648,438 @@
     transition: opacity 0.2s ease;
   }
 }
+
+/* ------------------------------------------------------------------------ */
+/* Fiche « À propos / Contact »                                             */
+/* ------------------------------------------------------------------------ */
+
+.info-panel {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(27, 19, 15, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.info-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.info-card {
+  width: min(560px, 100%);
+  max-height: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background: rgba(251, 241, 225, 0.97);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  border-top: 6px solid #d9703a;
+  overflow: hidden;
+  transform: translateY(14px);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.info-panel.is-open .info-card {
+  transform: none;
+}
+
+.info-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 28px 0;
+}
+
+.info-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d9703a;
+}
+
+.info-title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 6vw, 48px);
+  line-height: 1;
+}
+
+.info-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #ead9bd;
+}
+
+.info-tabs button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5a463a;
+  font: 600 14px var(--font-ui);
+  cursor: pointer;
+}
+
+.info-tabs button.is-active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.info-body {
+  padding: 18px 28px 6px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.info-bio {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3d2e25;
+  max-width: 60ch;
+}
+
+.info-section {
+  margin-top: 20px;
+}
+
+.info-section h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a7466;
+}
+
+.info-timeline {
+  margin-top: 10px;
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.info-timeline li {
+  display: grid;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 3px solid #e6d3b3;
+}
+
+.info-period {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d9703a;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-place {
+  font-size: 14px;
+  color: #5a463a;
+}
+
+.info-timeline p {
+  font-size: 14px;
+  color: #5a463a;
+}
+
+.info-skills {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.info-skills li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1dcc3;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.info-cta {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: #d9703a;
+  color: #fffaf2;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.info-email {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-email a {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  user-select: all;
+  word-break: break-all;
+}
+
+.info-email button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #e6d3b3;
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+}
+
+.info-links {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.info-links a {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.info-links a:hover,
+.info-links a:focus-visible,
+.info-cta:hover,
+.info-cta:focus-visible {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.info-footer {
+  padding: 18px 28px 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.info-back {
+  padding: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 15px var(--font-ui);
+  cursor: pointer;
+}
+
+.info-back:hover,
+.info-back:focus-visible {
+  background: #d9703a;
+}
+
+.info-hint {
+  font-size: 12px;
+  text-align: center;
+  color: #8a7466;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Commandes tactiles                                                       */
+/* ------------------------------------------------------------------------ */
+
+.touch-controls {
+  position: fixed;
+  inset: 0;
+  z-index: 4; /* sous le HUD (5), qui garde ses boutons d'action cliquables */
+  display: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-controls.is-visible {
+  display: block;
+}
+
+.touch-look {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.touch-joystick {
+  position: absolute;
+  left: max(24px, env(safe-area-inset-left, 0px));
+  bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(251, 241, 225, 0.16);
+  border: 2px solid rgba(251, 241, 225, 0.35);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.touch-knob {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(251, 241, 225, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.touch-pause {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(43, 29, 22, 0.55);
+  color: var(--cream);
+  font: 700 14px var(--font-ui);
+}
+
+/* Sur tactile, les actions de l'invite deviennent de vrais boutons. */
+.hud-prompt.is-touch {
+  top: auto;
+  bottom: max(40px, env(safe-area-inset-bottom, 0px));
+  left: auto;
+  right: max(20px, env(safe-area-inset-right, 0px));
+  transform: none;
+  flex-direction: column;
+  align-items: stretch;
+  background: transparent;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.hud-prompt.is-touch button {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(251, 241, 225, 0.92);
+  color: var(--ink);
+  font: 700 15px var(--font-ui);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ------------------------------------------------------------------------ */
+/* Guidage du premier lancement                                             */
+/* ------------------------------------------------------------------------ */
+
+.onboarding {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 6;
+  width: min(560px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 12px 16px;
+  border-radius: 18px;
+  background: rgba(251, 241, 225, 0.95);
+  color: var(--ink);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -10px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+}
+
+.onboarding.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.onboarding p {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.onboarding-step {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #d9703a;
+  color: #fffaf2;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.onboarding button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e6d3b3;
+  color: var(--ink);
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  /* Sous le bouton pause sur téléphone. */
+  .onboarding {
+    top: max(72px, env(safe-area-inset-top, 0px));
+  }
+}
+
+.info-availability {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #dcecd9;
+  color: #2f5d3a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.info-cvs {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.info-cvs .info-cta {
+  margin-top: 0;
+}
+
+.info-cta.is-secondary {
+  background: transparent;
+  border: 2px solid #d9703a;
+  color: #b3561f;
+}
+
+.info-plain {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #3d2e25;
+}

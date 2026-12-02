@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { useLayoutEffect, useRef } from 'react'
+import { IS_TOUCH } from '@/input/device'
 import { gameStore, SENSITIVITY, setSensitivity } from '@/state/gameStore'
 
 interface StartScreenProps {
@@ -8,6 +9,13 @@ interface StartScreenProps {
   paused: boolean
   loading: boolean
 }
+
+const TOUCH_CONTROLS: [string, string][] = [
+  ['Joystick', 'se déplacer'],
+  ['Glisser', 'regarder autour'],
+  ['Toucher', 'ouvrir un objet'],
+  ['❚❚', 'mettre en pause'],
+]
 
 const CONTROLS: [string, string][] = [
   ['Z Q S D / W A S D', 'se déplacer'],
@@ -57,7 +65,7 @@ export function StartScreen({ visible, paused, loading }: StartScreenProps) {
         </button>
 
         <label className="start-sensitivity" htmlFor="sensitivity">
-          <span>Sensibilité de la souris</span>
+          <span>{IS_TOUCH ? 'Sensibilité du regard' : 'Sensibilité de la souris'}</span>
           <input
             id="sensitivity"
             type="range"
@@ -71,7 +79,7 @@ export function StartScreen({ visible, paused, loading }: StartScreenProps) {
         </label>
 
         <ul className="start-controls">
-          {CONTROLS.map(([keys, label]) => (
+          {(IS_TOUCH ? TOUCH_CONTROLS : CONTROLS).map(([keys, label]) => (
             <li key={keys}>
               <kbd>{keys}</kbd>
               <span>{label}</span>
